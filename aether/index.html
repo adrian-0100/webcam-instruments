@@ -137,7 +137,7 @@ dialog h2{font-size:30px;letter-spacing:-.04em;font-weight:500;margin:0}dialog .
 </header>
 <section id="voiceRack" hidden>
 <button id="voiceEdit" aria-label="Voice settings"><i data-ico="mic"></i><div><strong id="inputStatus">Listening</strong><span class="bar"><span id="signal"></span></span></div></button>
-<div id="voiceChoices" role="group" aria-label="Voice sound"><button data-v="choir" aria-pressed="true">Choir</button><button data-v="lead" aria-pressed="false">Lead</button><button data-v="echo" aria-pressed="false">Echo</button></div>
+<div id="voiceChoices" role="group" aria-label="Voice sound"><button data-v="choir" aria-pressed="false">Choir</button><button data-v="lead" aria-pressed="true">Lead</button><button data-v="echo" aria-pressed="false">Echo</button></div>
 <button id="holdVoice" data-ico="hold" title="Keep the last notes after you release" aria-label="Keep the last notes after you release" aria-pressed="false">Hold</button><span id="lineStatus"></span>
 <button id="moreVoice" aria-label="Voice settings" data-ico="tweak">Adjust</button>
 <button id="stopVoice" aria-label="Disconnect microphone" title="Disconnect microphone" data-ico="close">Mic off</button>
@@ -169,7 +169,7 @@ dialog h2{font-size:30px;letter-spacing:-.04em;font-weight:500;margin:0}dialog .
 <div class="item"><i data-ico="chord"></i><div><b>Pinch for harmony</b><p>Touch thumb to index with your other fingers open. Point with just your index finger for a repeating arpeggio. Each hand plays independently.</p></div></div>
 <div class="item"><i data-ico="mouse"></i><div><b>Play without a camera</b><p>Drag anywhere on the stage or use two fingers on a touchscreen. Hold Shift for harmony or Space for an arpeggio. Use ← → to change sounds. The A to K keys play notes, too. Tap BPM to set the arpeggio and echo speed.</p></div></div>
 <div class="item"><i data-ico="tweak"></i><div><b>Set your reach</b><p>Choose Align in the camera preview to switch webcams, flip the image, or measure the area you can reach. The outline in your preview shows the active area.</p></div></div>
-<div class="item"><i data-ico="mic"></i><div><b>Sing through the instrument</b><p>Use headphones. Turn on Voice and sing to hear a chord right away. An open hand chooses a note, a pinch adds harmony and a fist rests. Switch on Hold to keep the last notes after you lower your hands. Echo keeps the natural pitch of your voice.</p></div></div>
+<div class="item"><i data-ico="mic"></i><div><b>Sing through the instrument</b><p>Use headphones. Sing while playing a note with your hand, a key or a touch. Pinch to add harmony. Lower your hands or release to rest. Switch on Hold to keep the last notes after you lower your hands. Echo keeps the natural pitch of your voice.</p></div></div>
 <div class="item"><i data-ico="loop"></i><div><b>Layer and record</b><p>Tap Loop (L), play a phrase, then tap again to repeat it. Play over it or clear with ×. Record (R) captures the full mix as a WAV. Press Esc to silence everything.</p></div></div>
 <details><summary>About Aether and open-source licenses</summary>Built with Google MediaPipe Tasks Vision 0.10.22-rc.20250304 and Hand Landmarker. IBM Plex Mono by IBM. Hand tracking uses the palm center in mirrored camera coordinates. All sound is synthesized locally.<pre>
                                  Apache License
@@ -446,7 +446,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <button class="cta" onclick="this.closest('dialog').close()">Back to instrument</button>
 </dialog>
 <dialog id="voiceSettings"><div class="row"><h2>Play with your voice</h2><button class="icon" data-ico="close" aria-label="Close" onclick="this.closest('dialog').close()"></button></div>
-<p id="voiceLead">Put on headphones and start at low volume. Sing or hum to hear a chord, then move a hand to change the notes. No camera required.</p>
+<p id="voiceLead">Put on headphones and start at low volume. Sing while you raise an open hand, press a key or touch the stage. Release to rest.</p>
 <div class="micPanel" hidden id="micPanel">
 <label for="micDevice">Microphone</label><select id="micDevice"></select>
 <div class="readout"><span id="micHint">Listening</span><output id="micValue">– dB</output></div>
@@ -454,8 +454,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <canvas id="vSpectrum" width="660" height="56"></canvas><label for="boost">Input gain <output id="boostVal"></output></label><input type="range" min="-12" max="30" step="1" value="9" id="boost">
 <label for="blend">Natural voice <output id="blendVal"></output></label><input type="range" min="0" max="100" value="0" id="blend">
 <label class="auto"><input type="checkbox" id="leveler" checked> Lift quiet voices automatically</label>
-<label class="auto"><input type="checkbox" id="freerun" checked> Sing hands free when Hold is off</label>
-<p>Adjust gain until the meter turns green while you sing. Hold keeps the last notes after you release. A fist rests the voice. Echo keeps your natural pitch. Record captures the processed mix.</p>
+<p>Adjust gain until the meter turns green while you sing. Lead follows your notes. Choir doubles them. Echo keeps your natural pitch. Turn on Hold before playing to sustain notes after release. Record captures the processed mix.</p>
 </div>
 <p id="micError" role="alert" hidden></p>
 <button class="cta" id="listen">Enable microphone</button><button class="cta" hidden id="returnMic">Done</button>
@@ -803,7 +802,7 @@ function ribbons(t,active){
  }
  ctx.globalAlpha=1
  for(let p of lights)flare(p.x,p.y,98,p.c,.14,1.6)
- if(!active.length&&voc&&['Hands free','Holding'].includes(voc.state)){
+ if(!active.length&&voc&&voc.state==='Holding'){
    lights=[]
    const strength=clamp(voc.peak*3.8)
    const voiced=voiceStyle==='echo'?['ECHO']:voc.chord.split('/').map(n=>noteName(+n))
@@ -1201,7 +1200,13 @@ const pointers=new Map()
 function hint(){
  let msg='',ic='mouse'
  if(demoStart){msg='Demo playing  ·  Drag to take over';ic='wave'}
- else if(voc){msg=voices.size?(voc.state==='Fist · rest'?'Open your hand to play':voiceStyle==='echo'?'Lift for clarity  ·  Tilt for echo':'Sing and pinch for harmony'):voc.hold?'Holding '+voc.chord.split('/').map(n=>noteName(+n)).join('  ')+'  ·  Play to change':!$('freerun').checked?'Play a note as you sing':voiceStyle==='echo'?'Sing to hear your echo':cameraState==='on'?'Sing, then raise your hand to change notes':'Sing, then drag to change notes';ic='mic'}
+ else if(voc){
+  ic='mic'
+  if(voc.state==='Fist · rest')msg='Open your hand to play'
+  else if(voc.state==='Holding')msg='Holding '+voc.chord.split('/').map(n=>noteName(+n)).join('  ')+'  ·  Play to change'
+  else if(voc.state==='Playing')msg=voiceStyle==='echo'?'Lift for clarity  ·  Tilt for echo':cameraState==='on'?'Pinch for harmony  ·  Fist to rest':'Release to rest'
+  else msg=cameraState==='on'?'Sing and raise an open hand':navigator.maxTouchPoints&&W<800?'Sing and touch the stage':'Sing and drag or press A S D F'
+ }
  else if(cameraState==='loading'){msg='Waiting for camera and hand tracking…';ic='camera'}
 
  else if(cameraState==='on'){
@@ -1282,6 +1287,7 @@ function demo(t){
  else if(i%2===0||i%8===3||i>31&&i%8!==7)play('demoLead',{x:(melody[i%32]+.5)/count,y:.35+.21*Math.sin(i*.68),mode:i%16===12?'arp':'single',tilt:.35},true)
 }
 function panic(){
+ if(voc)voc.memory=null
  clearTimeout(timer);$('toast').hidden=true
  pointers.clear();shift=arp=false;stopDemo();resetHands()
  if(loopState===2)loopToggle();else if(loopState===1)clearLoop()
@@ -1297,7 +1303,7 @@ function update(t){
  track(t);voiceTick(t);if(demoStart)demo(t);loopFrame(t)
  let on=[]
  for(let h of voices.values()){if(h.mode==='arp'&&t>=h.next)strike(h);if(h.mode!=='mute'){on.push(h.i);for(const s of h.sounds){const j=pitches.indexOf(s.note);if(j!==-1)on.push(j)}}}
- if(voc&&['Hands free','Holding'].includes(voc.state)&&voc.held>t&&voiceStyle!=='echo')on.push(...voc.chord.split('/').map(n=>pitches.indexOf(+n)).filter(k=>k>=0))
+ if(voc&&voc.state==='Holding'&&voc.held>t&&voiceStyle!=='echo')on.push(...voc.chord.split('/').map(n=>pitches.indexOf(+n)).filter(k=>k>=0))
  if(on.join('-')!==lastKeys||on.length&&!$('keys').querySelector('.lit')){
   lastKeys=on.join('-')
   Array.from($('keys').children).forEach((el,i)=>{el.classList.toggle('lit',on.includes(i));el.style.setProperty('--glow',i<count/2?'#74edff':'#f697ff')})
@@ -1361,7 +1367,7 @@ $('ports').onchange=async()=>{
  if(dest)try{await dest.open();mid=dest;toast('MIDI out  ·  '+mid.name)}catch{toast('Could not open that MIDI port.')}
  routeButtons();$('routes').close();refresh()
 }
-let voiceStyle='choir',lastMicTick=0
+let voiceStyle='lead',lastMicTick=0
 const micSelect=$('micDevice')
 function stopMic(){
  pendingMic++
@@ -1373,7 +1379,7 @@ function stopMic(){
 }
 function disposeMic(v){
  v.stream.getTracks().forEach(t=>{t.onended=null;t.stop()})
- v.bed.forEach(o=>o.stop())
+ v.bed.forEach(o=>o.stop());v.modulator.stop()
  v.nodes.forEach(n=>n.disconnect())
 }
 function setVoice(val){
@@ -1386,14 +1392,14 @@ function setVoice(val){
 }
 $('holdVoice').onclick=()=>{
  if(!voc)return
- voc.hold=!voc.hold
+ voc.hold=!voc.hold;voc.memory=null
  $('holdVoice').setAttribute('aria-pressed',voc.hold)
  voiceTick(now(),true)
  toast(voc.hold?'Hold on. Play a note or pinch a chord, then lower your hands.':'Hold off',2200)
 }
 function tuneVoiceBed(){
  if(!voc)return
- const ns=voc.hold&&voc.memory?voc.memory:(voiceStyle==='choir'?bundle(0):[0]).map(i=>scaleNote(i))
+ const ns=voc.memory
  const code=ns.join('/')
  if(voc.chord===code)return
  voc.chord=code
@@ -1401,13 +1407,15 @@ function tuneVoiceBed(){
  const t=ac.currentTime
  ns.forEach((n,i)=>{
    const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=440*2**((n-69)/12);o.detune.value=[0,4,-4,2,-2][i]||0
-   o.connect(voc.auto);o.start(t);voc.bed.push(o)
+   o.connect(voc.sustain);o.start(t);voc.bed.push(o)
  })
 }
 function voiceRouting(){
  if(!voc)return
  const t=ac.currentTime,blend=voiceStyle==='echo'?1:+$('blend').value/100
- voc.effect.gain.setTargetAtTime(1-blend,t,.015)
+ const choir=voiceStyle==='choir'
+ voc.double.gain.setTargetAtTime(choir?.48:0,t,.015)
+ voc.effect.gain.setTargetAtTime((1-blend)*(choir?.83:1),t,.015)
  voc.direct.gain.setTargetAtTime(blend*.64,t,.012)
  voc.gain.gain.setTargetAtTime(10**(+$('boost').value/20),t,.012)
 }
@@ -1419,8 +1427,8 @@ function makeVoice(input){
  const trim=gain(10**(+$('boost').value/20)),audioIn=band(85,'highpass',-3)
  level.fftSize=1024;src.connect(audioIn).connect(trim).connect(level)
  const quietGain=gain(1);level.connect(quietGain)
- const carrier=gain(1),auto=gain(0),mix=gain(1.85),effect=gain(1),direct=gain(0),send=gain(.13),gate=gain(0)
- auto.connect(carrier)
+ const carrier=gain(1),sustain=gain(0),mix=gain(1.85),effect=gain(1),direct=gain(0),send=gain(.13),gate=gain(0)
+ sustain.connect(carrier)
  const rect=Float32Array.from({length:2049},(_,i)=>Math.abs(i/1024-1))
  const shape=Float32Array.from({length:2049},(_,i)=>Math.tanh(2.15*Math.max(0,i/1024-1)))
  const driven=band(1900,'highshelf',0);driven.gain.value=5;quietGain.connect(driven)
@@ -1433,13 +1441,18 @@ function makeVoice(input){
  }
  const natural=band(10000,'lowpass',-3)
  level.connect(natural).connect(direct).connect(gate)
+ // Choir doubles only the played sound, without generating a harmony.
+ const modulator=node(ac.createOscillator()),depth=gain(.0026),thickener=node(ac.createDelay(.05)),double=gain(0)
+ modulator.frequency.value=.64;thickener.delayTime.value=.018
+ modulator.connect(depth).connect(thickener.delayTime);modulator.start()
+ mix.connect(thickener).connect(double).connect(effect)
  mix.connect(effect).connect(gate);gate.connect(bus);gate.connect(send).connect(delay)
- return {nodes,stream:input,level,quietGain,spectrum:new Uint8Array(level.frequencyBinCount),carrier,auto,bed:[],mix,effect,direct,gate,natural,send,gain:trim,frame:new Float32Array(1024),peak:0,held:0}
+ return {nodes,modulator,double,hold:false,memory:null,stream:input,level,quietGain,spectrum:new Uint8Array(level.frequencyBinCount),carrier,sustain,bed:[],mix,effect,direct,gate,natural,send,gain:trim,frame:new Float32Array(1024),peak:0,held:0}
 }
 function micSetup(){
  $('micPanel').hidden=$('returnMic').hidden=$('endInput').hidden=!voc
  $('listen').hidden=!!voc;$('micError').hidden=true
- $('voiceLead').textContent=voc?'Keep headphones on and adjust as you sing. Changes are live.':'Put on headphones and start at low volume. Sing or hum to hear a chord, then move your hand to change the notes. No camera required.'
+ $('voiceLead').textContent=voc?'Keep headphones on and adjust as you sing. Changes are live.':'Put on headphones and start at low volume. Sing while you raise an open hand, press a key or touch the stage. Release to rest.'
  if(!$('voiceSettings').open)$('voiceSettings').showModal()
 }
 function failMic(message){$('micError').hidden=false;$('micError').textContent=message}
@@ -1480,18 +1493,19 @@ async function micOn(id){
 }
 function voiceTick(t,force=false){
  if(!voc)return
- const playing=[...voices.values()].filter(h=>h.mode!=='mute')
+ const controls=[...voices.values()].filter(h=>!h.id.startsWith('demo'))
+ const playing=controls.filter(h=>h.mode!=='mute')
  const hand=playing[0]
- if(playing.length&&!playing.some(h=>h.id.startsWith('demo'))){
+ if(voc.hold&&hand){
    voc.memory=[...new Set(playing.flatMap(h=>h.sounds.map(s=>s.note)))].slice(0,5)
- }
- const auto=!voices.size&&($('freerun').checked||voc.hold)
- if(!voc.chord||auto)tuneVoiceBed()
- const map=hand?'Playing':auto?(voc.hold?'Holding':'Hands free'):voices.size?'Fist · rest':'Play a note'
+ }else if(controls.length||demoStart)voc.memory=null
+ const holding=!voices.size&&voc.hold&&voc.memory?.length>0
+ if(holding)tuneVoiceBed()
+ const map=hand?'Playing':holding?'Holding':controls.length?'Fist · rest':'Play a note'
  const at=ac.currentTime
  if(voc.state!==map||force||voc.bedCount!==voc.bed.length){
-   voc.auto.gain.setTargetAtTime(auto?.18/Math.sqrt(voc.bed.length):0,at,.012)
-   voc.gate.gain.setTargetAtTime((auto||hand)?1:0,at,.009)
+   voc.sustain.gain.setTargetAtTime(holding?.18/Math.sqrt(voc.bed.length):0,at,.012)
+   voc.gate.gain.setTargetAtTime((holding||hand)?1:0,at,.009)
    voc.state=map;voc.bedCount=voc.bed.length
  }
  if(t-lastMicTick<36&&!force)return
@@ -1519,7 +1533,7 @@ function voiceTick(t,force=false){
     g.fillStyle='hsl('+(171+i*1.55)+' 80% 76%)';g.fillRect(10*i,56-h,7,h)
    }
  }
- const feedback=loud?'Lower gain':quiet?'Sing or hum':db< -42?'Low signal':'Voice live'
+ const feedback=loud?'Lower gain':quiet?'Sing or hum':db< -42?'Low signal':!hand&&!holding?'Mic ready':'Voice live'
  for(let id of ['signal','signalLarge']){
   const bar=$(id);bar.style.width=(100*clamp((db+66)/64))+'%';bar.style.background=loud?'#ff7d90':quiet?'#9594b2':'#73f8cb'
  }
