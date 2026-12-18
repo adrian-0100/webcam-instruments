@@ -155,7 +155,7 @@ footer{bottom:1.8%}.brand{font-size:17px}
 <button class="icon glass" id="settings" aria-label="Settings"></button>
 <button class="icon glass" id="fs" aria-label="Full screen"></button></div>
 </header>
-<div id="cameraBox"><button id="camera"></button><span id="hint" aria-live="polite">Play with your hands, tap the drums, or use your keyboard</span></div>
+<div id="cameraBox"><div style="display:flex;gap:7px"><button id="camera"></button><button id="alignCam" hidden class="glass" style="border-radius:32px;padding:0 16px">Align</button></div><span id="hint" aria-live="polite">Play with your hands, tap the drums, or use your keyboard</span></div>
 <footer>
 <div id="labBar" hidden><button id="labStop"><i class="dot"></i>End test · 60s</button><span id="labStatus">Recording test</span></div>
 <button id="endReplay" hidden>Stop replay</button>
@@ -186,7 +186,7 @@ footer{bottom:1.8%}.brand{font-size:17px}
 <dialog class="pop" id="guide"><button class="icon close" aria-label="Close"></button>
 <h2>How to play</h2>
 <h3>Play in the air</h3><p>Start the camera and sit far enough back to see both hands. Face your palms toward the camera. Line up a glowing cursor above a drum, then drop your hand into it. Lift to reset. Faster hits sound louder.</p>
-<p>Camera video stays on this device. No microphone needed.</p>
+<p>Tap Align to select a webcam or fit the kit to your reach. Camera video stays on this device. No microphone needed.</p>
 <h3>Play by hand or keyboard</h3><p>Tap a drum or press its letter key. Hold <kbd>Shift</kbd> for a harder hit. <kbd>Space</kbd> also plays the kick.</p>
 <h3>Find your groove</h3><p>Tap the metronome to hear the beat or play along with Demo. Record captures your drum hits for up to three minutes. Stop to play back or save a WAV.</p>
 </dialog>
@@ -422,6 +422,7 @@ function layout(){
  const low=W>H&&H<=620;
  $('cameraBox').style.top=(small?16.7:low?H<=490?10:18:18.8)+'%';
  const row=small?tall:portrait?mid:wide;
+ activeHands=[];if(typeof locate==="function")locate.history=[];
  for(let p of pads){
   let [x,y,w,h]=row[p.i];
   if(low){y-=H<=490?.032:.002;h*=.94}
@@ -736,14 +737,177 @@ function cameraUI(text,msg){
  hint.textContent=msg
 }
 cameraUI('Start camera',defaultHint);
+// The play zone lives in mirrored, normalized source coordinates. Both the
+// preview and the instrument consume this same rectangle, even after rotation.
+function makeRig({video,drums=false,change,reopen,suspend}){
+ const dialog=document.createElement('dialog')
+ dialog.id='calibrator'
+ dialog.innerHTML=`<div class="calHead"><strong>Align camera</strong><button id="calClose" aria-label="Close camera setup">×</button></div>
+ <select id="camDevice" aria-label="Camera"></select>
+ <div id="calView"><canvas id="calFeed"></canvas></div>
+ <div class="calHead"><label><input id="flipInput" type="checkbox"> Mirror</label><span id="calFormat"></span><button id="centerCam">Reset</button></div>
+ <p id="calTip" role="status"></p>
+ <div class="calHead"><button id="sweep">Measure reach</button><button id="saveCam">Save alignment</button></div>`
+ document.body.append(dialog)
+ const css=document.createElement('style')
+ css.textContent=`
+ #calibrator{width:min(510px,94vw);background:#11121f;color:#f7f6ff;padding:20px 23px;border-radius:22px;border:1px solid #ffffff30;font:14px -apple-system,BlinkMacSystemFont,Arial,sans-serif;max-height:94dvh;overflow:auto}
+ #calibrator::backdrop{background:#060611ce;backdrop-filter:blur(9px)}
+ #calibrator .calHead,#calibrator label{display:flex;justify-content:space-between;align-items:center;gap:8px}
+ #calibrator strong{font-size:22px;letter-spacing:-.5px;font-weight:550}
+ #calibrator p{margin:9px 0 15px;line-height:1.45;min-height:42px;color:#c6c5dc}
+ #calibrator button{border-radius:22px;font-size:13px;min-height:36px;padding:8px 13px;color:#ebe8ff;background:#ffffff10;border:0;cursor:pointer}
+ #calibrator button:hover{filter:brightness(1.25)}
+ #calibrator #calClose{font-size:23px;padding:0;width:36px}#calibrator #saveCam{background:#d2c7ff;color:#151329}
+ #calibrator #camDevice{width:100%;border:1px solid #ffffff24;border-radius:11px;background:#232438;padding:10px;margin:14px 0;color:#fff;font-size:14px;appearance:auto}
+ #calFormat{color:#a9aec5;font:11px monospace}
+ #calibrator #calView{display:flex;justify-content:center;background:#060610;border-radius:12px;overflow:hidden;margin-bottom:8px}
+ #calibrator #calFeed{position:static;display:block;touch-action:none;pointer-events:auto;width:auto;height:auto;max-width:100%;max-height:42dvh;cursor:move}
+ #calibrator #flipInput{appearance:auto;accent-color:#b9a9ff;width:16px;height:16px;margin:0}
+ @media(max-width:410px){#calibrator{padding:14px}#calibrator button{font-size:12px;padding:8px}#calFormat{font-size:10px}}
+ `
+ document.head.append(css)
+ const c=$('calFeed'),g=c.getContext('2d'),dev=$('camDevice'),mirror=$('flipInput'),tip=$('calTip')
+ const tell='Drag the box or its corners to fit your playing space. Or measure your reach by moving one hand.'
+ let saved,box,device='',sig='',grab=null,run=0,samples=[],timer,token=0
+ const bounds=(v,a,b)=>Math.max(a,Math.min(b,v))
+ function pref(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
+ function remember(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+ const prefId='wi-camera-v2'
+ function defaults(){
+  const ar=video.videoWidth/video.videoHeight||1.6
+  let w=bounds(1.05/ar,.52,.90),h=.76
+  if(drums){
+   const ratio=(innerWidth/innerHeight)/ar
+   w=Math.min(.98,.93*ratio**.68)
+   h=Math.min(.98,.93/ratio**.68)
+   w=Math.max(.34,w);h=Math.max(.42,h)
+  }
+  return {x:(1-w)/2,y:(1-h)/2,w,h,flip:pref(prefId+':flip:'+device,true)}
+ }
+ box={x:0,y:0,w:1,h:1,flip:true}
+ function configure(force=false){
+  if(!video.videoWidth||!video.srcObject)return
+  const tr=video.srcObject.getVideoTracks()[0]
+  device=tr.getSettings().deviceId||tr.label||'default'
+  const id=prefId+':'+(drums?'drum':'synth')+':'+device+':'+(video.videoWidth/video.videoHeight).toFixed(2)+(drums?':'+(innerWidth>=innerHeight?'wide':'tall'):'')
+  if(!force&&id===sig)return
+  sig=id
+  saved=pref(id,defaults())
+  if(![saved.x,saved.y,saved.w,saved.h].every(Number.isFinite)||saved.w<.18||saved.h<.18||saved.x<0||saved.y<0||saved.x+saved.w>1.001||saved.y+saved.h>1.001)saved=defaults()
+  box={...saved};mirror.checked=box.flip
+  c.width=720;c.height=Math.round(720*video.videoHeight/video.videoWidth)
+  $('calFormat').textContent=video.videoWidth+' × '+video.videoHeight
+  change(box)
+ }
+ function mapping(x,y){
+  return {x:((box.flip?1-x:x)-box.x)/box.w,y:(y-box.y)/box.h}
+ }
+ async function open(){
+  if(!video.srcObject)return
+  suspend();configure(true);tip.textContent=tell;dialog.showModal()
+  dev.replaceChildren(new Option(video.srcObject.getVideoTracks()[0].label||'Current camera',device))
+  try{
+   const options=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput'&&d.deviceId)
+   if(options.length){
+    dev.replaceChildren(...options.map((d,i)=>new Option(d.label||'Camera '+(i+1),d.deviceId)))
+    dev.value=device
+   }
+  }catch{}
+ }
+ function cancel(){clearTimeout(timer);run=0;grab=null;$('sweep').textContent='Measure reach';$('saveCam').disabled=false}
+ function finish(){
+  cancel()
+  if(samples.length<8){tip.textContent='Too few frames. Face the light, keep your palm visible and try again.';return}
+  const span=k=>{
+   const sorted=samples.map(p=>p[k]).sort((a,b)=>a-b)
+   return [sorted[Math.floor(sorted.length*.035)],sorted[Math.floor(sorted.length*.965)]]
+  }
+  const [l,r]=span('x'),[t,b]=span('y')
+  if(r-l<.20||b-t<.18){tip.textContent='Move farther in both directions, or drag the corners to set your own range.';return}
+  Object.assign(box,{x:l,y:t,w:r-l,h:b-t});tip.textContent='Reach measured. Check the dots against the edges and save when it feels right.'
+ }
+ $('sweep').onclick=()=>{
+  if(run){cancel();tip.textContent=tell;return}
+  samples=[];run=performance.now();timer=setTimeout(finish,5500);$('sweep').textContent='Cancel scan';$('saveCam').disabled=true
+ }
+ function draw(landmarks){
+  if(!dialog.open)return
+  const W=c.width,H=c.height,{x,y,w,h,flip}=box
+  g.save();if(flip){g.translate(W,0);g.scale(-1,1)}
+  g.drawImage(video,0,0,W,H);g.restore()
+  g.fillStyle='#030616a0';g.beginPath();g.rect(0,0,W,H);g.rect(x*W,y*H,w*W,h*H);g.fill('evenodd')
+  g.lineWidth=2;g.strokeStyle='#8df8e9';g.strokeRect(x*W,y*H,w*W,h*H)
+  g.fillStyle='#abfff0'
+  for(let a of [x,x+w])for(let b of [y,y+h])g.fillRect(a*W-8,b*H-8,16,16)
+  g.strokeStyle='#ffffff57';g.beginPath()
+  for(let f of [.25,.5,.75]){g.moveTo((x+w*f)*W,y*H);g.lineTo((x+w*f)*W,(y+h)*H);g.moveTo(x*W,(y+h*f)*H);g.lineTo((x+w)*W,(y+h*f)*H)}
+  g.stroke()
+  if(run){
+   tip.textContent='Sweep left, right, up and down  ·  '+Math.max(1,Math.ceil((5500-performance.now()+run)/1000))+' s'+(landmarks.length?'':'  ·  Show your palm')
+   g.fillStyle='#9dfff4a0';for(const p of samples)g.fillRect(p.x*W-3,p.y*H-3,6,6)
+  }
+  for(let p of landmarks){
+   let u=flip?1-p.x:p.x
+   if(run)samples.push({x:u,y:p.y})
+   g.beginPath();g.arc(u*W,p.y*H,12,0,2*Math.PI);g.fillStyle='#acfff7';g.fill();g.strokeStyle='#101321';g.stroke()
+  }
+ }
+ function pos(e){const r=c.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}
+ c.onpointerdown=e=>{
+  if(run||grab)return
+  const [u,v]=pos(e),{x,y,w,h}=box
+  const dx=Math.min(Math.abs(u-x),Math.abs(u-x-w)),dy=Math.min(Math.abs(v-y),Math.abs(v-y-h))
+  grab={u,v,orig:{...box},corner:dx*c.clientWidth<30&&dy*c.clientHeight<30,id:e.pointerId}
+  c.setPointerCapture(e.pointerId)
+ }
+ c.onpointermove=e=>{
+  if(grab?.id!==e.pointerId)return
+  const [u,v]=pos(e),{x,y,w,h}=grab.orig
+  if(grab.corner){
+   const left=grab.u<x+w/2,top=grab.v<y+h/2
+   box.x=left?bounds(u,0,x+w-.18):x;box.y=top?bounds(v,0,y+h-.18):y
+   box.w=left?x+w-box.x:bounds(u-x,.18,1-x);box.h=top?y+h-box.y:bounds(v-y,.18,1-y)
+  }else {box.x=bounds(x+u-grab.u,0,1-w);box.y=bounds(y+v-grab.v,0,1-h)}
+ }
+ c.onlostpointercapture=()=>grab=null
+ $('centerCam').onclick=()=>{cancel();box=defaults();mirror.checked=box.flip;tip.textContent=tell}
+ mirror.onchange=()=>{cancel();box.x=1-box.x-box.w;box.flip=mirror.checked;tip.textContent=tell}
+ $('saveCam').onclick=()=>{saved={...box};remember(sig,saved);remember(prefId+':flip:'+device,box.flip);dialog.close()}
+ $('calClose').onclick=()=>dialog.close()
+ dialog.onclose=()=>{cancel();suspend();if(saved){box={...saved};change(box)}}
+ dev.onchange=async()=>{
+  const id=dev.value;if(!id||id===device)return
+  dialog.close();const turn=++token
+  await reopen(id)
+  if(turn===token&&video.srcObject&&video.videoWidth){remember(prefId,id);open()}
+ }
+ video.addEventListener('resize',()=>configure())
+ window.addEventListener('resize',()=>{if(video.srcObject)configure()})
+ return {open,configure,draw,mapping,close:()=>{if(dialog.open)dialog.close()},get active(){return dialog.open},get box(){return box},
+ flip(value){box.x=1-box.x-box.w;box.flip=value;saved={...box};if(sig)remember(sig,saved);change(box)},
+ constraints(id){const desired=id||pref(prefId,'');return {width:{ideal:960},height:{ideal:540},frameRate:{ideal:30,max:60},...(desired?{deviceId:id?{exact:id}:{ideal:desired}}:{facingMode:'user'})}}}
+}
+
+const rig=makeRig({video,drums:true,
+ suspend:()=>{activeHands=[];locate.history=[];readyFrames=0},
+ reopen:async device=>{stopCamera();await camera.onclick(device)},
+ change:box=>{$('mirror').checked=box.flip;activeHands=[];locate.history=[];syncCamera()}
+})
+$('alignCam').onclick=()=>rig.open()
 function syncCamera(){
  video.style.opacity=cameraLive?+$('light').value/100:0;
- video.style.transform=$('mirror').checked?'scaleX(-1)':'none'
+ const {x,y,w,h,flip}=rig.box
+ video.style.objectFit='fill'
+ video.style.width=(100/w)+'%';video.style.height=(100/h)+'%'
+ video.style.left=(-100*x/w)+'%';video.style.top=(-100*y/h)+'%'
+ video.style.transform=flip?'scaleX(-1)':'none'
+ $('alignCam').hidden=!cameraLive
 }
 for(let id of ['light','sensitivity']){
  let rng=$(id);rng.oninput=()=>{rng.style.setProperty('--v',rng.value+'%');syncCamera()};rng.oninput()
 }
-$('mirror').onchange=()=>{activeHands=[];syncCamera()};
+$('mirror').onchange=()=>rig.flip($('mirror').checked);
 let assetCache;
 async function assets(){
  if(!assetCache)assetCache=Promise.all(['vision.mjs','loader.js','vision.wasm','hands.task'].map(async k=>{
@@ -796,6 +960,7 @@ async function bootThread(){
  }catch(e){worker.terminate();throw e}
 }
 function stopCamera(msg){
+ rig.close();
  if(cameraLive)labLog(7,0);
  session++;cameraLive=starting=false;
  stream?.getTracks().forEach(t=>t.stop());video.srcObject=null;stream=null;
@@ -803,14 +968,14 @@ function stopCamera(msg){
  activeHands=[];lean=false;if($('app').classList.contains('live')){$('app').classList.remove('live');layout()}syncCamera();cameraUI('Start camera',defaultHint);
  if(msg)toast(msg,6600)
 }
-camera.onclick=async()=>{
+camera.onclick=async id=>{
  if(cameraLive||starting)return stopCamera();
  ensureAudio();
  const token=++session;starting=true;readyFrames=0;locate.history=[];
  cameraUI('Cancel','Allow camera access to play with your hands');
  try{
   if(!navigator.mediaDevices?.getUserMedia)return stopCamera('Open this file in Chrome to enable camera access.');
-  const feed=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:360},frameRate:{ideal:30,max:30}},audio:false});
+  const feed=await navigator.mediaDevices.getUserMedia({video:rig.constraints(typeof id==='string'?id:null),audio:false});
   if(token!==session){feed.getTracks().forEach(t=>t.stop());return}
   stream=feed;
   stream.getVideoTracks()[0].onended=()=>{if(token===session)stopCamera('Camera disconnected. Reconnect and start it again.')};
@@ -830,7 +995,7 @@ camera.onclick=async()=>{
    if(token!==session){local.close();return}
    detector=local
   }
-  cameraLive=true;starting=false;labLog(7,1);lastSeen=-Infinity;
+  rig.configure(true);cameraLive=true;starting=false;labLog(7,1);lastSeen=-Infinity;
   cameraUI('Stop camera','Raise your hands so both palms are visible');
   syncCamera();$('app').classList.add('live');layout();trackFrames(token)
  }catch(e){
@@ -857,7 +1022,9 @@ function trackFrames(token){
      toast('Switching to lighter graphics for faster tracking',2300)
    }
    if(dt>240)hint.textContent='Tracking is slow. Try more light or close other video apps.';
-   if(dt<450)locate(hands,time);
+   if(rig.active){
+    rig.draw(hands.map(p=>({x:[5,9,13,17].reduce((v,k)=>v+p[k].x,0)/4,y:[5,9,13,17].reduce((v,k)=>v+p[k].y,0)/4})))
+   }else if(dt<240&&!document.querySelector('dialog[open]'))locate(hands,time);
    else{activeHands=[];labFrame([],time)}
    busy=false;
    if(pending)captureLatest()
@@ -892,7 +1059,7 @@ function trackFrames(token){
    if(!live())return;
    if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(frame);else requestAnimationFrame(frame);
    if(lab.replay){pending=false;return}
-   if(document.hidden||document.querySelector('dialog[open]')){pending=false;activeHands=[];return}
+   if(document.hidden||(!rig.active&&document.querySelector('dialog[open]'))){pending=false;activeHands=[];return}
    const stamp=meta?.mediaTime??video.currentTime;
    if(stamp===last||now-arrived<21)return;
    arrived=now;last=stamp;pending=true;captureLatest()
@@ -905,10 +1072,10 @@ function locate(hands,t){
  const held=(locate.history||[]).filter(h=>t-h.time<=(h.present?300:120)&&h.token===session&&h.mirror===$('mirror').checked);
  for(const h of held)h.present=false;
 
- const zoom=Math.max(width/video.videoWidth,height/video.videoHeight);
+
  const coords=hands.map(lm=>{
    const sum=(axis)=>[5,9,13,17].reduce((s,i)=>s+lm[i][axis],0)/4;
-   return {x:width/2+(sum('x')-.5)*video.videoWidth*zoom*($('mirror').checked?-1:1),y:height/2+(sum('y')-.5)*video.videoHeight*zoom}
+   const pt=rig.mapping(sum('x'),sum('y'));return {x:pt.x*width,y:pt.y*height}
  }).filter(pt=>pt.x>0&&pt.x<width&&pt.y>0&&pt.y<height);
  if(coords.length)lastSeen=t;
  const tip=t-lastSeen>600?'Raise your hands so both palms are visible':'Drop your hand into a drum, then lift to reset';
@@ -952,7 +1119,7 @@ function downstroke(hand,x,y,t){
  let start;
  for(const pt of hand.path)if(t-pt.t<=100&&(!start||pt.y<start.y-.001*height))start=pt;
  start=start||hand.path.at(-1);
- if(!start||t-hand.last<84||y<=hand.y)return;
+ if(!start||t-hand.last<78||y<=hand.y||t-hand.time>145)return;
  let delta=(y-start.y)/height;
  let velocity=delta*1000/Math.max(12,t-start.t);
  const soft=delta<.035-.022*sense||velocity<.61-.51*sense;
