@@ -58,11 +58,11 @@ dialog h2{font-size:30px;letter-spacing:-.04em;font-weight:500;margin:0}dialog .
 #voiceEdit div{width:120px}#voiceEdit strong{font-weight:500}
 .bar{background:#ffffff19;border-radius:10px;display:block;overflow:hidden;height:5px;margin-top:5px}
 .bar>span{display:block;width:0%;height:100%;background:#78ddce;border-radius:10px;transition:width 55ms linear}
-#voiceChoices,.tempo{display:flex;align-items:center;border:1px solid #ffffff24;background:#0b0b15;border-radius:50px;padding:3px;gap:0}
+.tempo{display:flex;align-items:center;border:1px solid #ffffff24;background:#0b0b15;border-radius:50px;padding:3px;gap:0}
 #voiceRack button,.tempo button{border-radius:23px}
-#voiceChoices button{color:#c5c5df;padding:8px 16px}
-#voiceChoices button[aria-pressed=true]{background:#ccbeff;color:#0c0815}
-#lineStatus{font:12px Plex;color:#e0d6ff;min-width:130px;text-align:center}
+
+
+
 #moreVoice,#stopVoice{padding:9px;color:#d8d8ea}
 #stopVoice{color:#ffb4bf}
 #mic.enabled{background:#143331;color:#a1f2de}
@@ -89,10 +89,10 @@ dialog h2{font-size:30px;letter-spacing:-.04em;font-weight:500;margin:0}dialog .
 #toast{top:20%;font-size:13px}
 @media(max-width:1190px){footer{gap:9px;padding-inline:18px}.group{gap:16px}.action{padding-inline:6px}footer input[type=range]{width:75px}.rule{display:none}}
 @media(max-width:980px){.transport .action{font-size:0;gap:0}.transport .action.active{font-size:12px;gap:3px}}
-@media(max-width:920px){footer{grid-template-columns:auto auto auto}.group:nth-last-child(1){grid-column:span 3}.pair input{width:27vw}#lineStatus{display:none}#voiceRack{justify-content:space-between;gap:4px}#voiceChoices button{padding:7px 11px}}
-@media(max-width:700px){#voiceRack{font-size:12px;padding:6px 10px}#voiceEdit div{width:96px;font-size:11px}#voiceEdit svg{display:none}#moreVoice,#stopVoice{font-size:0;gap:0;padding:8px}#voiceChoices button{padding:7px 9px}.transport .action.active{font-size:0;gap:0}.tempo button{min-width:22px;height:28px}.tempo{font-size:0}.tempo strong{font-size:12px}.tempo button{gap:0}#tracker #alignCam{min-height:24px;padding:3px 8px;font-size:11px;bottom:3px;left:3px}}
+@media(max-width:920px){footer{grid-template-columns:auto auto auto}.group:nth-last-child(1){grid-column:span 3}.pair input{width:27vw}#voiceRack{justify-content:space-between;gap:4px}}
+@media(max-width:700px){#voiceRack{font-size:12px;padding:6px 10px}#voiceEdit div{width:96px;font-size:11px}#voiceEdit svg{display:none}#moreVoice,#stopVoice{font-size:0;gap:0;padding:8px}.transport .action.active{font-size:0;gap:0}.tempo button{min-width:22px;height:28px}.tempo{font-size:0}.tempo strong{font-size:12px}.tempo button{gap:0}#tracker #alignCam{min-height:24px;padding:3px 8px;font-size:11px;bottom:3px;left:3px}}
 @media(max-width:530px){footer{grid-template-columns:1fr auto;gap:6px 4px}.group:nth-last-child(1){grid-column:span 2}.tempo{position:absolute;right:var(--pad);bottom:146px;border:none}.tempo button:first-child,.tempo button:last-child{display:none}.tempo strong{font-size:11px}.tempo #tapTempo{font-size:10px;gap:3px}#hint{bottom:21%;width:88%;white-space:normal;justify-content:center;text-align:center}#keys{bottom:5%}.tempo{position:static;grid-column:1;grid-row:2;justify-self:start;border:1px solid #ffffff28}.tempo button:first-child,.tempo button:last-child{display:flex}.group:nth-last-child(1){grid-row:2;grid-column:2;gap:6px;border:none;padding:0}.pair input{width:19vw}.group.transport{grid-column:2;grid-row:1}.group:first-child{grid-row:1;grid-column:1}.group:first-child .setting:nth-child(2) select{max-width:133px}.group:first-child{gap:8px}footer{grid-template-columns:auto 1fr}footer .pair{gap:4px}#app:has(#voiceRack:not([hidden])) #tracker{max-width:104px}}
-@media(max-width:400px){#voiceEdit div{width:79px}#voiceEdit{font-size:10px}#inputStatus{font-size:10px}#voiceChoices button{padding:7px}#voiceRack{padding:5px 4px}#voiceRack button{flex-shrink:1}#moreVoice,#stopVoice{padding:6px}.pair input{width:15vw}footer{padding-inline:10px}.action{padding-inline:5px}.group:first-child .setting:nth-child(2) select{max-width:111px}}
+@media(max-width:400px){#voiceEdit div{width:79px}#voiceEdit{font-size:10px}#inputStatus{font-size:10px}#voiceRack{padding:5px 4px}#voiceRack button{flex-shrink:1}#moreVoice,#stopVoice{padding:6px}.pair input{width:15vw}footer{padding-inline:10px}.action{padding-inline:5px}.group:first-child .setting:nth-child(2) select{max-width:111px}}
 @media(max-width:350px){#voiceEdit div{width:54px}#inputStatus{font-size:0}#inputStatus:after{content:'Input';font-size:10px}.group:first-child .setting:nth-child(2) select{max-width:95px}.pair input{width:12vw}}
 @media(max-width:530px){
  footer{display:grid;grid-template-columns:1fr 1fr;gap:9px 0;justify-content:stretch}
@@ -106,7 +106,7 @@ dialog h2{font-size:30px;letter-spacing:-.04em;font-weight:500;margin:0}dialog .
  .tempo button:first-child,.tempo button:last-child{min-width:26px}
  }
  @media(max-width:365px){footer .action{padding:5px}footer .pair input{width:15vw}footer .action#clear{padding:4px}.tempo button:first-child,.tempo button:last-child{min-width:22px}footer>.group.transport{gap:2px!important}}
- @media(max-width:350px){#voiceEdit div{width:54px}#voiceChoices button{padding-inline:6px}}
+ @media(max-width:350px){#voiceEdit div{width:54px}}
  #vSpectrum{display:block;width:100%;height:28px;margin:8px 0 0}
  #voiceRack #inputStatus{display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
  .tempo button:active{background:#afa2ff44}
@@ -117,17 +117,41 @@ dialog h2{font-size:30px;letter-spacing:-.04em;font-weight:500;margin:0}dialog .
  #keys div.key-lit:after{background:#f2efff}
  #keys div[data-key] small{font-size:10px;color:#9896b2;display:inline-block;margin-left:6px}
  @media(max-width:930px){#keys div[data-key] small{display:none}}
- #holdVoice{border:1px solid #ffffff25;padding:8px 13px;color:#d3cdec}
- #holdVoice[aria-pressed=true]{color:#a6ffea;background:#173633;border-color:#8aebce6b}
- #holdVoice svg{height:16px;width:16px}
- @media(max-width:1150px){#lineStatus{display:none}}
- @media(max-width:760px){#voiceRack #moreVoice,#voiceRack #stopVoice{font-size:0;gap:0}#voiceRack{gap:3px}#holdVoice{padding:7px 10px}}
- @media(max-width:530px){#holdVoice{font-size:11px;gap:2px;padding:7px}#holdVoice svg{display:none}#voiceRack #moreVoice{display:none}#voiceRack #stopVoice{padding:4px}#voiceEdit div{width:73px}#voiceEdit:after{content:'›';color:#9fe7e3}#voiceEdit{gap:4px}}
- @media(max-width:391px){#voiceRack #voiceEdit div{width:55px}#voiceChoices button{padding-inline:6px}#voiceRack{font-size:11px}#voiceEdit #inputStatus{font-size:0}#voiceEdit #inputStatus:after{content:'Adjust';font-size:11px}#voiceChoices{padding:2px}}
- @media(max-width:335px){#voiceChoices button{padding-inline:4px}#holdVoice{padding-inline:5px}#voiceEdit:after{display:none}}
+
+
+
+
+ @media(max-width:760px){#voiceRack #moreVoice,#voiceRack #stopVoice{font-size:0;gap:0}#voiceRack{gap:3px}}
+ @media(max-width:530px){#voiceRack #moreVoice{display:none}#voiceRack #stopVoice{padding:4px}#voiceEdit div{width:73px}#voiceEdit:after{content:'›';color:#9fe7e3}#voiceEdit{gap:4px}}
+ @media(max-width:391px){#voiceRack #voiceEdit div{width:55px}#voiceRack{font-size:11px}#voiceEdit #inputStatus{font-size:0}#voiceEdit #inputStatus:after{content:'Adjust';font-size:11px}}
+ @media(max-width:335px){#voiceEdit:after{display:none}}
  @media(max-width:405px){footer .group:first-child .setting:nth-child(2) select{max-width:118px;font-size:12px}}
- #voiceRack #lineStatus{max-width:155px}
+
  #stage .top:has(#tracker:not([hidden])) h1{font-size:clamp(25px,3.4vw,46px)}
+ #voiceRack{gap:clamp(6px,1.5vw,28px)}
+ #clipTools{display:flex;align-items:center;gap:3px}
+ #clipTools button,#grab{border:1px solid #ffffff21;padding:9px 14px;color:#dddaf4;font-size:13px}
+ #clipTools button:disabled{opacity:.38;cursor:default}
+ #clipTools button[aria-pressed=true]{color:#9bf3f2;background:#18333e}
+ #voiceRack #grab{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;background:#c8bcff;color:#100f23;min-width:135px;font-weight:600}
+ #voiceRack #grab.capturing{color:white;background:#bd314e;box-shadow:0 0 18px #ff527332}
+ #tape{position:absolute;bottom:3%;left:var(--pad);right:var(--pad);display:flex;align-items:center;gap:16px;font:12px Plex;color:#96f2e6;pointer-events:none}
+ #clipTime,#clipPitch{min-width:85px}#clipPitch{text-align:right}
+ #waveClip{height:clamp(28px,5vh,55px);width:0;flex:1}
+ #app:has(#voiceRack:not([hidden])) #hint{bottom:17%;text-align:center}
+ @media(max-width:1020px){#voiceRack #moreVoice{display:none}#clipTools button{padding:9px 11px}#voiceRack #voiceEdit div{width:82px}}
+ @media(max-width:760px){
+ #voiceRack{display:grid;grid-template-columns:1fr auto 1fr;gap:5px;padding:7px 10px}
+ #voiceRack #voiceEdit{justify-self:start}#voiceRack #stopVoice{justify-self:end}
+ #clipTools{grid-row:2;grid-column:1/-1;justify-content:center}
+ #clipTools button{padding:7px 12px;font-size:12px}
+ #tape{gap:7px;font-size:10px}#clipTime,#clipPitch{min-width:0}
+ #app:has(#voiceRack:not([hidden])) #hint{white-space:normal;width:94%;justify-content:center;font-size:12px}
+ }
+ @media(max-width:380px){#clipTools button{padding:7px 9px;font-size:11px}#voiceRack #grab{min-width:118px;padding-inline:7px}}
+ @media(max-height:600px){#app:has(#voiceRack:not([hidden])) #hint{bottom:20%}#waveClip{height:24px}}
+ #voiceTitle{font-size:clamp(27px,3.2vw,50px);margin-top:9px;font-weight:450;letter-spacing:-.04em}
+ @media(max-width:490px){#voiceScene .kicker{font-size:10px}}
  @media(max-width:600px){.brand span{display:none}}</style></head><body>
 <div id="app">
 <canvas id="art"></canvas>
@@ -137,18 +161,19 @@ dialog h2{font-size:30px;letter-spacing:-.04em;font-weight:500;margin:0}dialog .
 </header>
 <section id="voiceRack" hidden>
 <button id="voiceEdit" aria-label="Voice settings"><i data-ico="mic"></i><div><strong id="inputStatus">Listening</strong><span class="bar"><span id="signal"></span></span></div></button>
-<div id="voiceChoices" role="group" aria-label="Voice sound"><button data-v="choir" aria-pressed="false">Choir</button><button data-v="lead" aria-pressed="true">Lead</button><button data-v="echo" aria-pressed="false">Echo</button></div>
-<button id="holdVoice" data-ico="hold" title="Keep the last notes after you release" aria-label="Keep the last notes after you release" aria-pressed="false">Hold</button><span id="lineStatus"></span>
+<button id="grab" title="Hold while singing, then release to loop (V)">Hold to grab</button>
+<div id="clipTools"><button id="playClip">Pause</button><button id="flipClip" aria-pressed="false">Reverse</button><button id="resetClip" title="Return to the original pitch, tone and direction">Reset</button><button id="undoClip" title="Restore the previous take">Undo</button><button id="eraseClip">Clear</button></div>
 <button id="moreVoice" aria-label="Voice settings" data-ico="tweak">Adjust</button>
-<button id="stopVoice" aria-label="Disconnect microphone" title="Disconnect microphone" data-ico="close">Mic off</button>
+<button id="stopVoice" aria-label="Exit sampler and clear loop" title="Exit sampler and clear loop" data-ico="close">Exit voice</button>
 </section>
-<main id="stage" aria-label="Play area. Drag to play. Shift adds harmony.">
+<main id="stage" aria-label="Play area. Drag to play or shape your voice loop.">
 <div class="top">
-<div><div class="kicker" data-ico="wave">Sound preset</div><div class="row scene"><h1 id="name">Aurora</h1><button id="back" class="round" data-ico="left" aria-label="Previous sound"></button><button id="next" class="round" data-ico="right" aria-label="Next sound"></button></div></div>
+<div id="voiceScene" hidden><div class="kicker" data-ico="mic">Voice sampler</div><div id="voiceTitle" role="status">Ready</div></div>
+<div id="synthScene"><div class="kicker" data-ico="wave">Sound preset</div><div class="row scene"><h1 id="name">Aurora</h1><button id="back" class="round" data-ico="left" aria-label="Previous sound"></button><button id="next" class="round" data-ico="right" aria-label="Next sound"></button></div></div>
 <button id="demo" class="pill" data-ico="play">Play demo</button>
 <div id="tracker" hidden><canvas id="monitor" width="352" height="220"></canvas><button id="hideFeed" class="icon" data-ico="eye" title="Toggle video preview"></button><button id="alignCam">Align</button></div>
 </div>
-<div id="hint"></div><div id="keys"></div>
+<div id="hint"></div><div id="tape" hidden><span id="clipTime">12 s max</span><canvas id="waveClip" width="2100" height="96"></canvas><span id="clipPitch">Mic input</span></div><div id="keys"></div>
 </main>
 <footer>
 <div class="group">
@@ -164,14 +189,14 @@ dialog h2{font-size:30px;letter-spacing:-.04em;font-weight:500;margin:0}dialog .
 </footer>
 <div id="toast" hidden role="status"></div></div>
 <dialog id="help"><div class="row"><h2>How to play</h2><button class="icon" data-ico="close" aria-label="Close" onclick="this.closest('dialog').close()"></button></div>
-<p>Face a light and hold one or both hands in view. The camera stays on this device. The mic stays off unless you enable the vocoder.</p>
+<p>Face a light and hold one or both hands in view. The camera stays on this device. The mic stays off unless you enable Voice.</p>
 <div class="item"><i data-ico="hand"></i><div><b>Open your hand to play</b><p>Move across the notes. Lift for a brighter, louder tone. Tilt your hand to add echo. Close a fist to release.</p></div></div>
 <div class="item"><i data-ico="chord"></i><div><b>Pinch for harmony</b><p>Touch thumb to index with your other fingers open. Point with just your index finger for a repeating arpeggio. Each hand plays independently.</p></div></div>
 <div class="item"><i data-ico="mouse"></i><div><b>Play without a camera</b><p>Drag anywhere on the stage or use two fingers on a touchscreen. Hold Shift for harmony or Space for an arpeggio. Use ← → to change sounds. The A to K keys play notes, too. Tap BPM to set the arpeggio and echo speed.</p></div></div>
 <div class="item"><i data-ico="tweak"></i><div><b>Set your reach</b><p>Choose Align in the camera preview to switch webcams, flip the image, or measure the area you can reach. The outline in your preview shows the active area.</p></div></div>
-<div class="item"><i data-ico="mic"></i><div><b>Sing through the instrument</b><p>Use headphones. Sing while playing a note with your hand, a key or a touch. Pinch to add harmony. Lower your hands or release to rest. Switch on Hold to keep the last notes after you lower your hands. Echo keeps the natural pitch of your voice.</p></div></div>
+<div class="item"><i data-ico="mic"></i><div><b>Grab a voice loop</b><p>Turn on Voice and your camera. Pinch thumb and index while singing, keeping the other fingers up. Release to loop up to 12 seconds. Slide to bend pitch and speed, lower to soften, tilt for echo, or make a fist to mute. A second hand chops the loop as it moves down and selects slices as it moves sideways. Without a camera, hold V or Grab to record, then drag to shape the loop. Undo restores the previous take.</p></div></div>
 <div class="item"><i data-ico="loop"></i><div><b>Layer and record</b><p>Tap Loop (L), play a phrase, then tap again to repeat it. Play over it or clear with ×. Record (R) captures the full mix as a WAV. Press Esc to silence everything.</p></div></div>
-<details><summary>About Aether and open-source licenses</summary>Built with Google MediaPipe Tasks Vision 0.10.22-rc.20250304 and Hand Landmarker. IBM Plex Mono by IBM. Hand tracking uses the palm center in mirrored camera coordinates. All sound is synthesized locally.<pre>
+<details><summary>About Aether and open-source licenses</summary>Built with Google MediaPipe Tasks Vision 0.10.22-rc.20250304 and Hand Landmarker. IBM Plex Mono by IBM. Hand tracking uses the palm center in mirrored camera coordinates. All audio is processed locally.<pre>
                                  Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/
@@ -445,20 +470,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </pre></details>
 <button class="cta" onclick="this.closest('dialog').close()">Back to instrument</button>
 </dialog>
-<dialog id="voiceSettings"><div class="row"><h2>Play with your voice</h2><button class="icon" data-ico="close" aria-label="Close" onclick="this.closest('dialog').close()"></button></div>
-<p id="voiceLead">Put on headphones and start at low volume. Sing while you raise an open hand, press a key or touch the stage. Release to rest.</p>
+<dialog id="voiceSettings"><div class="row"><h2>Grab a voice loop</h2><button class="icon" data-ico="close" aria-label="Close" onclick="this.closest('dialog').close()"></button></div>
+<p id="voiceLead">Pinch while singing and open your hand to loop your voice.</p>
 <div class="micPanel" hidden id="micPanel">
 <label for="micDevice">Microphone</label><select id="micDevice"></select>
 <div class="readout"><span id="micHint">Listening</span><output id="micValue">– dB</output></div>
 <div class="bar"><span id="signalLarge"></span></div>
-<canvas id="vSpectrum" width="660" height="56"></canvas><label for="boost">Input gain <output id="boostVal"></output></label><input type="range" min="-12" max="30" step="1" value="9" id="boost">
-<label for="blend">Natural voice <output id="blendVal"></output></label><input type="range" min="0" max="100" value="0" id="blend">
-<label class="auto"><input type="checkbox" id="leveler" checked> Lift quiet voices automatically</label>
-<p>Adjust gain until the meter turns green while you sing. Lead follows your notes. Choir doubles them. Echo keeps your natural pitch. Turn on Hold before playing to sustain notes after release. Record captures the processed mix.</p>
+<canvas id="vSpectrum" width="660" height="56"></canvas><label for="boost">Input gain <output id="boostVal"></output></label><input type="range" min="-12" max="30" step="1" value="0" id="boost">
+<label class="auto"><input type="checkbox" id="leveler" checked> Boost quiet captures</label>
+<p>Pinch and hold to replace your loop. Slide sideways for pitch and speed. Lower your hand to soften the sound, or tilt for echo. Lower a second hand to repeat shorter slices and move it sideways to select one. Take it away for the full loop. Use Record to save the mix before exiting.</p>
 </div>
 <p id="micError" role="alert" hidden></p>
 <button class="cta" id="listen">Enable microphone</button><button class="cta" hidden id="returnMic">Done</button>
-<button id="endInput" hidden>Turn off microphone</button>
+<button id="endInput" hidden>Exit sampler and clear loop</button>
 </dialog>
 <dialog id="routes"><div class="row"><h2>MIDI output</h2><button class="icon" data-ico="close" aria-label="Close" onclick="this.closest('dialog').close()"></button></div>
 <p id="portText">Play an external synth or send notes to your DAW through a virtual MIDI port. Aether records only its built-in audio.</p>
@@ -508,24 +532,24 @@ function audio(){
 }
 function voice(note,p,strength=1){
  const t=ac.currentTime,z=presets[preset], f=440*2**((note-69)/12)
- const offMidi=startMidi(note,p),isVoc=!!voc&&!p.id.startsWith('demo')
+ const offMidi=startMidi(note,p)
  const env=ac.createGain(),filter=ac.createBiquadFilter(),pan=ac.createStereoPanner(),amp=ac.createGain(),trail=ac.createGain()
  filter.Q.value=.58;filter.frequency.value=brightness(p)
- const level=(isVoc?.185:.255)*strength, attack=isVoc?.008:z.attack
+ const level=.255*strength, attack=z.attack
  env.gain.value=0;env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(level,t+attack)
- env.gain.setTargetAtTime(level*(isVoc?.92:z.hold),t+attack,z.dec)
+ env.gain.setTargetAtTime(level*z.hold,t+attack,z.dec)
  const os=z.wave.map((w,i)=>{
-  const o=ac.createOscillator(),g=ac.createGain();o.type=isVoc&&i<2?'sawtooth':w;o.frequency.value=f*z.ratio[i];g.gain.value=z.level[i]
+  const o=ac.createOscillator(),g=ac.createGain();o.type=w;o.frequency.value=f*z.ratio[i];g.gain.value=z.level[i]
   if(i>1){g.gain.setTargetAtTime(z.level[i]*(preset===1?.05:.45),t+.011,.19)}
   o.connect(g);g.connect(filter);o.start(t);return o
  })
  amp.gain.value=.29+.71*(1-p.y);pan.pan.value=(p.x-.5)*.92;trail.gain.value=.12+.33*Math.abs(p.tilt||0)
- filter.connect(env);env.connect(amp);amp.connect(pan);if(isVoc){pan.connect(voc.carrier)}else{pan.connect(bus);pan.connect(trail);trail.connect(delay)}
+ filter.connect(env);env.connect(amp);amp.connect(pan);pan.connect(bus);pan.connect(trail);trail.connect(delay)
  let dead=false
  return {note,move(q){
    let t=ac.currentTime;filter.frequency.setTargetAtTime(brightness(q),t,.045);amp.gain.setTargetAtTime(.29+.71*(1-q.y),t,.035);pan.pan.setTargetAtTime((q.x-.5)*.92,t,.045);trail.gain.setTargetAtTime(.12+.33*Math.abs(q.tilt||0),t,.035)
  },stop(fast=false){
-   if(dead)return;dead=true;offMidi();const time=ac.currentTime,tail=fast?.012:isVoc?.035:z.tail
+   if(dead)return;dead=true;offMidi();const time=ac.currentTime,tail=fast?.012:z.tail
    if(env.gain.cancelAndHoldAtTime)env.gain.cancelAndHoldAtTime(time)
    else {const v=env.gain.value;env.gain.cancelScheduledValues(time);env.gain.setValueAtTime(v,time)}
    env.gain.setTargetAtTime(0,time,tail)
@@ -551,6 +575,7 @@ function strike(h){
  ripple(h)
 }
 function play(id,q,force=false){
+ if(voc&&/^(hand|ptr)/.test(id))return voiceControl(id,q)
  let old=voices.get(id),i=clamp(Math.floor(q.x*count),0,count-1)
  if(old&&!force&&Math.abs(q.x*count-old.i-.5)<(id.startsWith('hand')?.64:.5))i=old.i
  const changed=!old||i!==old.i||q.mode!==old.mode||force||old.preset!==preset||old.seq!==seq
@@ -561,6 +586,7 @@ function play(id,q,force=false){
  if(/^(hand|ptr|key)/.test(id))logEvent(id,q,changed)
 }
 function end(id,fast=false){
+ if(voc)releaseControl(id)
  const h=voices.get(id);if(!h)return
  h.sounds.forEach(v=>v.stop(fast));voices.delete(id);if(/^(hand|ptr|key)/.test(id))logEvent(id,null,true)
 }
@@ -604,8 +630,8 @@ function armRecorder(){
  if(!ac.audioWorklet||!window.AudioWorkletNode)return Promise.resolve(false)
  if(recorderReady)return recorderReady
  const source=`class StereoCapture extends AudioWorkletProcessor {
-  constructor(){
-   super();this.index=0;this.buffer=new Int16Array(4096);this.live=true
+  constructor(options){
+   super();this.index=0;this.buffer=new Int16Array(options.processorOptions?.samples||4096);this.live=true
    this.port.onmessage=()=>{this.live=false;this.flush();this.port.postMessage(null)}
   }
   flush(){
@@ -680,7 +706,7 @@ function exportWav(){
  audioURL=URL.createObjectURL(new Blob([head,...frames],{type:'audio/wav'}))
  $('take').querySelector('audio').src=$('save').href=audioURL;$('save').download='Aether-'+Date.now()+'.wav'
  $('stats').textContent=(n/ac.sampleRate).toFixed(1)+' seconds  ·  '+ac.sampleRate+' Hz  ·  Stereo'
- if(voc)stopMic();$('take').showModal();panic()
+ if(voc){voc.paused=true;syncSampler()}$('take').showModal();panic()
 }
 
 const art=$('art'),ctx=art.getContext('2d',{alpha:false}),sky=document.createElement('canvas'),bg=sky.getContext('2d')
@@ -802,18 +828,7 @@ function ribbons(t,active){
  }
  ctx.globalAlpha=1
  for(let p of lights)flare(p.x,p.y,98,p.c,.14,1.6)
- if(!active.length&&voc&&voc.state==='Holding'){
-   lights=[]
-   const strength=clamp(voc.peak*3.8)
-   const voiced=voiceStyle==='echo'?['ECHO']:voc.chord.split('/').map(n=>noteName(+n))
-   voiced.forEach((name,i)=>{
-    const x=W*(.5+(i-(voiced.length-1)/2)*Math.min(.21,.78/voiced.length))
-    const y=Y+A*.19*Math.sin(t*1.7+2*i)
-    const color=['#68eaff','#ab99ff','#ff94e6','#c5a1ff','#69deff'][i]
-    flare(x,y,40+105*strength,color,.12+strength*.17,1.25)
-    cursor(x,y,color,t+i,strength>.1,name)
-   })
- }else if(!active.length){
+ if(!active.length){
    lights=[.255,.747].map((x,i)=>({x:x*W,y:field[Math.floor(rows*(i?.32:.67))*N+Math.round(x*(N-1))],c:i?'#ff83ec':'#66eaff'}))
    lights.forEach((p,i)=>cursor(p.x,p.y,p.c,t+i,false))
  }else{
@@ -821,8 +836,8 @@ function ribbons(t,active){
    active.forEach((h,i)=>{
     const {x,y,c}=lights[i]
     const looped=h.id.startsWith('loop')
-    const n=h.sounds.map(v=>noteName(v.note)).join(' ')
-    constellation(h,x,y,c);cursor(x,y,c,t+i,!looped,looped?'':(h.mode==='mute'?'REST':(voc&&voiceStyle==='echo'&&!h.id.startsWith('demo')?'ECHO':n+(h.mode==='arp'?'  ARP':''))))
+    const n=h.label||h.sounds?.map(v=>noteName(v.note)).join(' ')
+    constellation(h,x,y,c);cursor(x,y,c,t+i,!looped,looped?'':(h.label|| (h.mode==='mute'?'REST':n+(h.mode==='arp'?'  ARP':''))))
    })
  }
 }
@@ -835,6 +850,7 @@ function frame(t){
  phase+=dt*(.63+energy*1.8)
  ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.drawImage(sky,0,0,W,H)
  const a=Array.from(voices.values())
+ if(voc)a.push(...voc.controls.values())
  ribbons(phase,a)
  rings=rings.filter(p=>{
   let age=Math.max(0,t-p.born)/950;if(age>1)return false
@@ -1072,7 +1088,7 @@ function stopCamera(){
  camToken++;if(stream)stream.getTracks().forEach(tr=>tr.stop());stream=null
  video.pause();video.srcObject=null;cameraState='off';lastVideo=-1
  $('camera').classList.remove('on');$('camera').querySelector('span').textContent='Enable camera'
- $('tracker').hidden=true;$('demo').hidden=false
+ $('tracker').hidden=true;$('demo').hidden=!!voc
  resetHands();hint()
 }
 function resetHands(){for(const h of hands){end(h.id);h.last=0;h.mode=null;h.candidate=null;h.fresh=0}}
@@ -1135,15 +1151,16 @@ function readHands(results,t,aspect){
   let size=Math.min(W*.067,A*.246)*clamp(unit*4+.5,.76,1.22)
   const smooth=(x,v)=>fresh||x===undefined?v:x*.44+v*.56
   h.bones=f.p.map((p,i)=>[smooth(h.bones?.[i][0],(camRig.box.flip?-1:1)*(p.x-cx)*aspect*size/unit),smooth(h.bones?.[i][1],(p.y-cy)*size/unit)])
-  const mode=f.open>=1&&f.pinch<(h.mode==='chord'?.46:.31)?'chord':f.point?'arp':f.open>=1?'single':'mute'
+  const pinchThreshold=h.mode==='chord'?(voc ? .55 : .46):(voc ? .35 : .31)
+  const mode=f.open>=1&&f.pinch<pinchThreshold?'chord':f.point?'arp':f.open>=1?'single':'mute'
   if(h.candidate!==mode){h.candidate=mode;h.since=t}
-  if(t-h.since>=(mode==='mute'?24:mode==='single'?22:36))h.mode=mode
+  if(t-h.since>=(voc&&h.mode==='chord'?68:mode==='mute'?24:mode==='single'?22:36))h.mode=mode
   if(h.mode)play(h.id,{x:h.x,y:h.y,mode:h.mode,tilt:f.tilt,spread:f.spread})
  }
  releaseMissing(t)
  return found
 }
-function releaseMissing(t){for(let h of hands)if(h.last&&t-h.last>180){end(h.id);h.last=0;h.mode=null}}
+function releaseMissing(t){for(let h of hands)if(h.last&&t-h.last>(voc?.capture?.id===h.id?290:180)){end(h.id);h.last=0;h.mode=null}}
 function monitor(found){
  let w=mon.width,h=Math.round(w/clamp(video.videoWidth/video.videoHeight,1,2.1))
  if(mon.height!==h)mon.height=h
@@ -1163,13 +1180,13 @@ function monitor(found){
 }
 const off=document.createElement('canvas'),offCtx=off.getContext('2d',{willReadFrequently:true,alpha:false})
 function consume(points,t,aspect){
- if(document.hidden||(!camRig.active&&document.querySelector('dialog[open]:not(#voiceSettings)')))return
+ if(document.hidden||(!camRig.active&&document.querySelector('dialog[open]')))return
  const found=readHands({landmarks:points},t,aspect)
  if(!camRig.active)monitor(found)
 }
 function track(t){
  if(cameraState!=='on'||document.hidden)return
- if(!camRig.active&&document.querySelector('dialog[open]:not(#voiceSettings)')){resetHands();return}
+ if(!camRig.active&&document.querySelector('dialog[open]')){resetHands();return}
  releaseMissing(t)
  if(!trackModel||busy||video.readyState<2||video.currentTime===lastVideo||t-lastScan<16)return
  lastScan=t;lastVideo=video.currentTime
@@ -1202,10 +1219,13 @@ function hint(){
  if(demoStart){msg='Demo playing  ·  Drag to take over';ic='wave'}
  else if(voc){
   ic='mic'
-  if(voc.state==='Fist · rest')msg='Open your hand to play'
-  else if(voc.state==='Holding')msg='Holding '+voc.chord.split('/').map(n=>noteName(+n)).join('  ')+'  ·  Play to change'
-  else if(voc.state==='Playing')msg=voiceStyle==='echo'?'Lift for clarity  ·  Tilt for echo':cameraState==='on'?'Pinch for harmony  ·  Fist to rest':'Release to rest'
-  else msg=cameraState==='on'?'Sing and raise an open hand':navigator.maxTouchPoints&&W<800?'Sing and touch the stage':'Sing and drag or press A S D F'
+  const cam=cameraState==='on'
+  if(voc.capture)msg='Release to loop your voice'
+  else if(!voc.clip)msg=cam?'Pinch and hold to record  ·  Open to loop':'Enable camera to pinch  ·  Or hold Grab or V'
+  else if(voc.paused)msg='Press Play to resume'
+  else if(voc.controls.size>=2)msg='Second hand  ·  Lower to chop  ·  Slide to choose a slice'
+  else if(!cam)msg='Drag sideways for pitch  ·  Down to filter'
+  else msg=W<580?'Slide for pitch  ·  Lower to filter':'Slide for pitch  ·  Lower to filter  ·  Add a second hand to chop'
  }
  else if(cameraState==='loading'){msg='Waiting for camera and hand tracking…';ic='camera'}
 
@@ -1217,7 +1237,7 @@ function hint(){
  if(prevHint!==msg){$('hint').innerHTML=msg?icon(ic)+msg:'';prevHint=msg}
 }
 function changeSound(dir){preset=(preset+dir+presets.length)%presets.length;$('name').textContent=presets[preset].name;setSky();refresh()}
-function refresh(){seq++;if(voc)voc.memory=null;for(let [id,h] of voices)play(id,{x:h.x,y:h.y,mode:h.mode,oct:h.oct||0,tilt:h.tilt||0},true)}
+function refresh(){seq++;for(let [id,h] of voices)play(id,{x:h.x,y:h.y,mode:h.mode,oct:h.oct||0,tilt:h.tilt||0},true)}
 $('next').onclick=()=>changeSound(1);$('back').onclick=()=>changeSound(-1)
 $('scale').onchange=$('key').onchange=()=>{notes();refresh()}
 $('guide').onclick=()=>{panic();$('help').showModal()}
@@ -1237,7 +1257,7 @@ for(let id of ['volume','reverb']){
 $('vIcon').onclick=()=>{const v=$('volume');if(+v.value){previous=v.value;v.value=0}else v.value=previous;v.oninput()}
 function pointer(e){
  const x=clamp((e.clientX-pad)/(W-pad*2)),y=clamp(.5+(e.clientY-Y)/(1.56*A))
- const q={x,y:e.clientY>=$('keys').getBoundingClientRect().top-18?.34:y,mode:arp?'arp':shift||e.shiftKey?'chord':'single'}
+ const q={x,y:!voc&&e.clientY>=$('keys').getBoundingClientRect().top-18?.34:y,mode:arp?'arp':shift||e.shiftKey?'chord':'single'}
  pointers.set(e.pointerId,q);play('ptr'+e.pointerId,q)
 }
 const stage=$('stage')
@@ -1252,6 +1272,9 @@ document.addEventListener('keydown',e=>{
  if(document.querySelector('dialog[open]')||e.metaKey||e.ctrlKey)return
  if(e.key==='Escape'){stopCamera();stopMic();panic();return}
  if(e.target.matches('select,input')&&!pointers.size)return
+ if(voc&&(e.code==='KeyV'||e.target===$('grab')&&(e.key===' '||e.key==='Enter'))){
+  e.preventDefault();if(!e.repeat)startGrab('keyGrab');return
+ }
  if(e.key===' '&&e.target.matches('button')&&!pointers.size)return
  if(e.key===' '||e.key==='Shift'){e.preventDefault();if(e.repeat)return;e.key===' '?arp=true:shift=true;mods()}
  if(e.repeat)return
@@ -1261,12 +1284,12 @@ document.addEventListener('keydown',e=>{
   play('key'+e.code,{x:(k+.5)/count,y:.36,mode:arp?'arp':shift?'chord':'single'})
   return
  }
- if(e.key==='ArrowRight')changeSound(1)
- if(e.key==='ArrowLeft')changeSound(-1)
- if(e.code==='KeyL')loopToggle()
+ if(!voc&&e.key==='ArrowRight')changeSound(1)
+ if(!voc&&e.key==='ArrowLeft')changeSound(-1)
+ if(e.code==='KeyL'&&(!voc||loopState))loopToggle()
  if(e.code==='KeyR')record()
 })
-document.addEventListener('keyup',e=>{end('key'+e.code);if(e.key===' '||e.key==='Shift'){e.key===' '?arp=false:shift=false;mods()}})
+document.addEventListener('keyup',e=>{if(['KeyV','Space','Enter'].includes(e.code))finishGrab('keyGrab');end('key'+e.code);if(e.key===' '||e.key==='Shift'){e.key===' '?arp=false:shift=false;mods()}})
 function stopDemo(){
  if(!demoStart)return;demoStart=0;silence('demo');$('demo').innerHTML=icon('play')+'Play demo'
 }
@@ -1287,15 +1310,16 @@ function demo(t){
  else if(i%2===0||i%8===3||i>31&&i%8!==7)play('demoLead',{x:(melody[i%32]+.5)/count,y:.35+.21*Math.sin(i*.68),mode:i%16===12?'arp':'single',tilt:.35},true)
 }
 function panic(){
- if(voc)voc.memory=null
+ if(voc){finishGrab(voc.capture?.id,true);voc.controls.clear();if(voc.clip)voc.paused=true;syncSampler()}
  clearTimeout(timer);$('toast').hidden=true
  pointers.clear();shift=arp=false;stopDemo();resetHands()
  if(loopState===2)loopToggle();else if(loopState===1)clearLoop()
  silence('',true);releaseMidi()
  if(ac){master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(0,ac.currentTime,.01);master.gain.setTargetAtTime($('volume').value/100,ac.currentTime+.48,.1)}
 }
-window.addEventListener('blur',()=>{pointers.clear();shift=arp=false;silence('ptr');silence('key');resetHands()})
-document.addEventListener('visibilitychange',()=>{if(document.hidden){stopMic();panic();if(cameraState!=='off')stopCamera()}})
+window.addEventListener('blur',()=>{if(voc){finishGrab(voc.capture?.id,true);voc.controls.clear()}pointers.clear();shift=arp=false;silence('ptr');silence('key');resetHands()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopMic(true);panic();if(cameraState!=='off')stopCamera()}})
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&suspendedClip)toast('Your loop is paused. Reopen Voice to continue.',4200)})
 window.addEventListener('pagehide',()=>{stopCamera();stopMic();panic()})
 for(const d of document.querySelectorAll('dialog'))d.onclose=()=>{let a=d.querySelector('audio');if(a)a.pause()}
 let lastKeys=''
@@ -1303,7 +1327,7 @@ function update(t){
  track(t);voiceTick(t);if(demoStart)demo(t);loopFrame(t)
  let on=[]
  for(let h of voices.values()){if(h.mode==='arp'&&t>=h.next)strike(h);if(h.mode!=='mute'){on.push(h.i);for(const s of h.sounds){const j=pitches.indexOf(s.note);if(j!==-1)on.push(j)}}}
- if(voc&&voc.state==='Holding'&&voc.held>t&&voiceStyle!=='echo')on.push(...voc.chord.split('/').map(n=>pitches.indexOf(+n)).filter(k=>k>=0))
+
  if(on.join('-')!==lastKeys||on.length&&!$('keys').querySelector('.lit')){
   lastKeys=on.join('-')
   Array.from($('keys').children).forEach((el,i)=>{el.classList.toggle('lit',on.includes(i));el.style.setProperty('--glow',i<count/2?'#74edff':'#f697ff')})
@@ -1367,92 +1391,288 @@ $('ports').onchange=async()=>{
  if(dest)try{await dest.open();mid=dest;toast('MIDI out  ·  '+mid.name)}catch{toast('Could not open that MIDI port.')}
  routeButtons();$('routes').close();refresh()
 }
-let voiceStyle='lead',lastMicTick=0
 const micSelect=$('micDevice')
-function stopMic(){
+let lastMicTick=0
+let suspendedClip=null
+function stopMic(preserve=false){
  pendingMic++
  $('listen').disabled=false;$('listen').textContent='Enable microphone'
  if(!voc)return
  const old=voc;voc=null
+ suspendedClip=preserve&&old.clip?{clip:old.clip,previous:old.previous}:null
+ $('voiceScene').hidden=true;$('synthScene').hidden=false
  disposeMic(old)
- $('voiceRack').hidden=true;routeButtons();refresh();resize();hint()
+ $('voiceRack').hidden=$('tape').hidden=true;$('keys').hidden=false
+ $('demo').hidden=cameraState!=='off'
+ $('loop').hidden=false
+ routeButtons();resize();hint()
 }
 function disposeMic(v){
  v.stream.getTracks().forEach(t=>{t.onended=null;t.stop()})
- v.bed.forEach(o=>o.stop());v.modulator.stop()
- v.nodes.forEach(n=>n.disconnect())
+ if(v.reader.port){v.reader.port.onmessage=null;v.reader.port.postMessage('finish');v.reader.port.close()}
+ else v.reader.onaudioprocess=null
+ if(v.player)v.player.src.stop()
+ for(const n of v.nodes)n.disconnect()
 }
-function setVoice(val){
- voiceStyle=val
- $('holdVoice').hidden=val==='echo'
- if(voc){voc.memory=null;if(val==='echo')voc.hold=false;$('holdVoice').setAttribute('aria-pressed',!!voc.hold)}
- document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===val))
- $('blend').disabled=val==='echo'
- if(voc){voc.chord='';voiceRouting();voiceTick(now(),true)}
-}
-$('holdVoice').onclick=()=>{
- if(!voc)return
- voc.hold=!voc.hold;voc.memory=null
- $('holdVoice').setAttribute('aria-pressed',voc.hold)
- voiceTick(now(),true)
- toast(voc.hold?'Hold on. Play a note or pinch a chord, then lower your hands.':'Hold off',2200)
-}
-function tuneVoiceBed(){
- if(!voc)return
- const ns=voc.memory
- const code=ns.join('/')
- if(voc.chord===code)return
- voc.chord=code
- voc.bed.forEach(o=>o.stop());voc.bed=[]
- const t=ac.currentTime
- ns.forEach((n,i)=>{
-   const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=440*2**((n-69)/12);o.detune.value=[0,4,-4,2,-2][i]||0
-   o.connect(voc.sustain);o.start(t);voc.bed.push(o)
- })
-}
-function voiceRouting(){
- if(!voc)return
- const t=ac.currentTime,blend=voiceStyle==='echo'?1:+$('blend').value/100
- const choir=voiceStyle==='choir'
- voc.double.gain.setTargetAtTime(choir?.48:0,t,.015)
- voc.effect.gain.setTargetAtTime((1-blend)*(choir?.83:1),t,.015)
- voc.direct.gain.setTargetAtTime(blend*.64,t,.012)
- voc.gain.gain.setTargetAtTime(10**(+$('boost').value/20),t,.012)
-}
-function makeVoice(input){
+function makeVoice(input,worklet){
  const nodes=[],node=n=>{nodes.push(n);return n}
  const gain=v=>{let g=node(ac.createGain());g.gain.value=v;return g}
- const band=(f,type,q)=>{const v=node(ac.createBiquadFilter());v.frequency.value=f;v.type=type;v.Q.value=q;return v}
  const src=node(ac.createMediaStreamSource(input)),level=node(ac.createAnalyser())
- const trim=gain(10**(+$('boost').value/20)),audioIn=band(85,'highpass',-3)
- level.fftSize=1024;src.connect(audioIn).connect(trim).connect(level)
- const quietGain=gain(1);level.connect(quietGain)
- const carrier=gain(1),sustain=gain(0),mix=gain(1.85),effect=gain(1),direct=gain(0),send=gain(.13),gate=gain(0)
- sustain.connect(carrier)
- const rect=Float32Array.from({length:2049},(_,i)=>Math.abs(i/1024-1))
- const shape=Float32Array.from({length:2049},(_,i)=>Math.tanh(2.15*Math.max(0,i/1024-1)))
- const driven=band(1900,'highshelf',0);driven.gain.value=5;quietGain.connect(driven)
- for(let i=0;i<24;i++){
-  let hz=96*2**(i*.27)
-  let rectify=node(ac.createWaveShaper()),dyn=node(ac.createWaveShaper()),mod=gain(0)
-  rectify.curve=rect;dyn.curve=shape
-  driven.connect(band(hz,'bandpass',4.6)).connect(rectify).connect(band(51,'lowpass',-3)).connect(gain(11+i*.95)).connect(dyn).connect(mod.gain)
-  carrier.connect(band(hz,'bandpass',3.35)).connect(mod).connect(mix)
+ const trim=gain(10**(+$('boost').value/20)),hp=node(ac.createBiquadFilter())
+ hp.type='highpass';hp.frequency.value=55;hp.Q.value=-3
+ level.fftSize=1024;src.connect(hp).connect(trim).connect(level)
+ const filter=node(ac.createBiquadFilter()),amp=gain(0),send=gain(0)
+ filter.type='lowpass';filter.Q.value=-2;filter.frequency.value=18000
+ filter.connect(amp);amp.connect(bus);amp.connect(send).connect(delay)
+ // The capture processor emits silence. Only the loop player reaches the mix.
+ const reader=node(worklet?new AudioWorkletNode(ac,'stereo-capture',{channelCount:1,channelCountMode:'explicit',outputChannelCount:[1],processorOptions:{samples:1024}}):ac.createScriptProcessor(512,1,1))
+ const v={nodes,stream:input,level,gain:trim,reader,filter,amp,send,controls:new Map(),pre:[],frame:new Float32Array(1024),spectrum:new Uint8Array(level.frequencyBinCount),peak:0,held:0,paused:false,reverse:false,steps:0,shade:0,fx:0,part:1,slot:0}
+ if(worklet)reader.port.onmessage=({data})=>{
+  if(!data||voc!==v)return
+  const a=new Float32Array(data.length/2)
+  for(let i=0;i<a.length;i++)a[i]=data[2*i]/32768
+  acceptVoice(v,a)
  }
- const natural=band(10000,'lowpass',-3)
- level.connect(natural).connect(direct).connect(gate)
- // Choir doubles only the played sound, without generating a harmony.
- const modulator=node(ac.createOscillator()),depth=gain(.0026),thickener=node(ac.createDelay(.05)),double=gain(0)
- modulator.frequency.value=.64;thickener.delayTime.value=.018
- modulator.connect(depth).connect(thickener.delayTime);modulator.start()
- mix.connect(thickener).connect(double).connect(effect)
- mix.connect(effect).connect(gate);gate.connect(bus);gate.connect(send).connect(delay)
- return {nodes,modulator,double,hold:false,memory:null,stream:input,level,quietGain,spectrum:new Uint8Array(level.frequencyBinCount),carrier,sustain,bed:[],mix,effect,direct,gate,natural,send,gain:trim,frame:new Float32Array(1024),peak:0,held:0}
+ else reader.onaudioprocess=e=>{if(v===voc)acceptVoice(v,e.inputBuffer.getChannelData(0).slice())}
+ level.connect(reader);reader.connect(ac.destination)
+ return v
+}
+function acceptVoice(v,block){
+ // A short rolling lead-in catches consonants while the pinch is being confirmed.
+ v.pre.push(block)
+ if(v.pre.length>Math.ceil(ac.sampleRate*.085/block.length))v.pre.shift()
+ const c=v.capture
+ if(!c)return
+ const len=Math.min(c.data.length-c.n,block.length)
+ c.data.set(block.subarray(0,len),c.n);c.n+=len
+ if(c.n===c.data.length)finishGrab(c.id)
+}
+function startGrab(id){
+ const v=voc
+ if(!v||v.capture||document.querySelector('dialog[open]')||document.hidden)return
+ audio()
+ const data=new Float32Array(ac.sampleRate*12)
+ let n=0
+ for(const a of v.pre){data.set(a,n);n+=a.length}
+ v.capture={id,data,n,lead:n}
+ v.primary=id.startsWith('hand')?id:null
+ v.amp.gain.setTargetAtTime(0,ac.currentTime,.009)
+ syncSampler()
+}
+function finishGrab(id,cancel=false){
+ const v=voc,c=v?.capture
+ if(!c||c.id!==id)return
+ v.capture=null
+ v.armAfter=now()+260
+ let peak=0
+ for(let i=0;i<c.n;i++)peak=Math.max(peak,Math.abs(c.data[i]))
+ if(cancel||c.n-c.lead<ac.sampleRate*.115||peak<.002){
+  if(!cancel)toast(peak<.002?'Too quiet. Check your input or raise gain.':'Hold your pinch a little longer.')
+  syncSampler();return
+ }
+ let first=0,last=c.n
+ const floor=Math.max(.001,peak*.018)
+ while(first<last&&Math.abs(c.data[first])<floor)first++
+ while(last>first&&Math.abs(c.data[last-1])<floor)last--
+ const margin=Math.round(ac.sampleRate*.025)
+ first=Math.max(0,first-margin);last=Math.min(c.n,last+margin)
+ if(last-first<ac.sampleRate*.105){first=0;last=c.n}
+ const clip=c.data.slice(first,last)
+ const lift=Math.min(.82/peak,$('leveler').checked?6:1)
+ for(let i=0;i<clip.length;i++)clip[i]*=lift
+ if(v.clip)v.previous=v.clip
+ v.clip=clip;v.paused=false
+ resetSample()
+}
+function retire(p){
+ if(!p)return
+ const t=ac.currentTime
+ p.fader.gain.setTargetAtTime(0,t,.004)
+ p.src.stop(t+.032)
+ p.src.onended=()=>{p.src.disconnect();p.fader.disconnect()}
+}
+function sampleRegion(){
+ const v=voc,raw=v.clip
+ if(!raw)return
+ const count=Math.floor(raw.length/v.part),start=count*v.slot
+ const fade=Math.min(Math.round(ac.sampleRate*.012),Math.floor(count*.13))
+ const buf=ac.createBuffer(1,count-fade,ac.sampleRate),out=buf.getChannelData(0)
+ const at=i=>raw[start+(v.reverse?count-1-i:i)]
+ for(let i=0;i<out.length;i++)out[i]=at(i+fade)
+ for(let i=0;i<fade;i++){
+  const k=.5-.5*Math.cos(Math.PI*i/fade),j=out.length-fade+i
+  out[j]=out[j]*(1-k)+at(i)*k
+ }
+ retire(v.player)
+ const src=ac.createBufferSource(),fader=ac.createGain()
+ src.buffer=buf;src.loop=true
+ src.connect(fader).connect(v.filter)
+ const t=ac.currentTime
+ fader.gain.value=0;fader.gain.setTargetAtTime(1,t,.004)
+ src.playbackRate.value=v.paused?0:2**(v.steps/12)
+ v.player={src,fader,t,phase:0}
+ src.start(t)
+ v.lastSlice=now()
+}
+function resetSample(){
+ const v=voc
+ v.anchor=null;v.steps=v.shade=v.fx=v.slot=0;v.part=1;v.reverse=false
+ sampleRegion();syncSampler()
+}
+function syncSampler(){
+ const v=voc
+ if(!v)return
+ const empty=!v.clip,locked=!!v.capture
+ $('voiceTitle').textContent=locked?'Recording':empty?'Ready':v.paused?'Paused':v.reverse?'Reversed':'Looping'
+ $('voiceTitle').style.color=locked?'#ff859b':empty?'#f1ecff':'#a9f8e7'
+ $('grab').classList.toggle('capturing',locked)
+ $('grab').textContent=locked?'Release':empty?'Hold to grab':'Hold to replace'
+ $('playClip').textContent=v.paused?'Play':'Pause'
+ $('flipClip').setAttribute('aria-pressed',v.reverse)
+ for(const id of ['playClip','flipClip','resetClip','eraseClip'])$(id).disabled=empty||locked
+ $('undoClip').disabled=!v.previous||locked
+ $('loop').hidden=!loopState
+}
+$('playClip').onclick=()=>{voc.paused=!voc.paused;syncSampler()}
+$('resetClip').onclick=resetSample
+$('flipClip').onclick=()=>{voc.reverse=!voc.reverse;sampleRegion();syncSampler()}
+$('eraseClip').onclick=()=>{
+ const v=voc
+ v.previous=v.clip;v.clip=null;retire(v.player);v.player=null
+ resetSample()
+}
+$('undoClip').onclick=()=>{
+ const v=voc
+ ;[v.previous,v.clip]=[v.clip,v.previous];v.paused=false
+ resetSample()
+}
+$('grab').onpointerdown=e=>{
+ if(e.button!==0)return
+ e.preventDefault();$('grab').setPointerCapture(e.pointerId);startGrab('button'+e.pointerId)
+}
+$('grab').onpointerup=$('grab').onlostpointercapture=e=>finishGrab('button'+e.pointerId)
+$('grab').onpointercancel=e=>finishGrab('button'+e.pointerId,true)
+$('grab').oncontextmenu=e=>e.preventDefault()
+function voiceControl(id,q){
+ const v=voc,prev=v.controls.get(id),pinch=id.startsWith('hand')&&q.mode==='chord'
+ const h={id,...q,pinch}
+ v.controls.set(id,h)
+ if(pinch&&!prev?.pinch&&!v.capture&&now()>(v.armAfter||0))startGrab(id)
+ if(prev?.pinch&&!pinch)finishGrab(id)
+}
+function releaseControl(id){
+ if(!voc)return
+ voc.controls.delete(id)
+ if(voc.anchor?.id===id)voc.anchor=null
+ if(voc.capture?.id===id)finishGrab(id)
+}
+function stepText(v){return v.steps===0?'Original':(v.steps>0?'+':'')+v.steps+' st'}
+function shapeVoice(v,t){
+ const all=[...v.controls.values()]
+ const open=all.filter(h=>!h.pinch&&h.mode!=='mute')
+ const a=open.find(h=>h.id.startsWith('ptr'))||open.find(h=>h.id===v.primary)||open[0]
+ const b=open.find(h=>h!==a)
+ const muted=all.length&&!open.length&&all.some(h=>h.mode==='mute')
+ if(v.capture||!v.clip){
+  for(const h of all)h.label=h.id===v.capture?.id?'REC':v.capture?'':'PINCH'
+  return
+ }
+ if(a){
+  v.primary=a.id
+  if(v.anchor?.id!==a.id)v.anchor={id:a.id,x:a.x,y:a.y,steps:v.steps,shade:v.shade,tilt:a.tilt||0}
+  const p=v.anchor
+  const dx=a.x-p.x,dy=a.y-p.y
+  const pitch=p.steps+Math.sign(dx)*Math.max(0,Math.abs(dx)-.032)*27
+  if(Math.abs(pitch-v.steps)>.68)v.steps=clamp(Math.round(pitch),-12,12)
+  v.shade=clamp(p.shade+dy*1.9,-.6,1)
+  v.fx=clamp((Math.abs((a.tilt||0)-p.tilt)-.14)*1.65)
+  a.label=stepText(v)
+ }else v.anchor=null
+ let part=1,slot=0
+ if(b){
+  const max=Math.min(4,Math.max(0,Math.floor(Math.log2(v.clip.length/(ac.sampleRate*.07)))))
+  const n=clamp((b.y-.18)*6,0,max)
+  part=2**(Math.abs(n-Math.log2(v.part))>.62?Math.round(n):Math.log2(v.part))
+  slot=clamp(Math.floor(b.x*part),0,part-1)
+  if(part===v.part&&Math.abs(b.x*part-v.slot-.5)<.62)slot=v.slot
+  b.label=part===1?'FULL':'SLICE '+(slot+1)+'/'+part
+ }
+ if((part!==v.part||slot!==v.slot)&&t-v.lastSlice>85){
+  v.part=part;v.slot=slot;sampleRegion()
+ }
+ for(const h of all)if(h.mode==='mute')h.label='MUTE'
+ const at=ac.currentTime,p=v.player
+ p.phase=(p.phase+(at-p.t)*p.src.playbackRate.value/p.src.buffer.duration)%1;p.t=at
+ p.src.playbackRate.setTargetAtTime(v.paused?0:2**(v.steps/12),at,.023)
+ v.amp.gain.setTargetAtTime(v.paused||muted?0:.88*(1-.84*v.shade),at,.013)
+ v.filter.frequency.setTargetAtTime(17500*2**(-6.5*Math.max(0,v.shade)),at,.027)
+ v.send.gain.setTargetAtTime(v.fx*.68,at,.025)
+}
+const tape=$('waveClip'),ink=tape.getContext('2d')
+function drawSample(v){
+ const w=tape.width,h=tape.height,c=v.capture
+ ink.clearRect(0,0,w,h)
+ const data=c?c.data:v.clip,n=c?c.n:data?.length||0
+ const position=v.player?(v.slot+(v.reverse?1-v.player.phase:v.player.phase))/v.part:0
+ const running=c?c.n/(12*ac.sampleRate):position
+ const left=w*v.slot/v.part,right=left+w/v.part
+ ink.fillStyle=c?'#ff66851c':'#a594ff16'
+ if(n)ink.fillRect(c?0:left,0,c?running*w:right-left,h)
+ const bars=clamp(Math.round(tape.clientWidth/4),40,360)
+ const bar=w/bars
+ if(!n)v.level.getFloatTimeDomainData(v.frame)
+ for(let i=0;i<bars;i++){
+  const x=bar*i
+  let pk=0
+  if(n){
+   const end=Math.floor((i+1)*n/bars)
+   for(let j=Math.floor(i*n/bars);j<end;j+=Math.max(1,Math.floor(n/bars/95)))pk=Math.max(pk,Math.abs(data[j]))
+  }else pk=Math.abs(v.frame[Math.floor(i/bars*v.frame.length)])
+  const a=clamp(Math.sqrt(pk)*h*.52,2,h*.49)
+  ink.fillStyle=c?'#ff879b':!n?'#82dfd9a6':x<left||x>=right?'#807da96e':x<position*w?'#79f6e5':'#beb0ff'
+  ink.fillRect(x,h*.5-a,bar*.61,a*2)
+ }
+ if(n){
+  ink.fillStyle='#fff';ink.fillRect(running*w-1,0,3,h)
+ }
+ const time=(n/ac.sampleRate).toFixed(2)+' s'
+ $('clipTime').textContent=c?'REC  '+time:n?time:'12 s max'
+ $('clipTime').style.color=c?'#ff94ab':'#c9c8df'
+ $('clipPitch').textContent=c?'Recording':!n?'Mic input':v.paused?'Paused':stepText(v)+(v.part>1?' · 1/'+v.part:'')
+}
+function voiceTick(t){
+ if(!voc)return
+ shapeVoice(voc,t)
+ if(t-lastMicTick<32)return
+ lastMicTick=t
+ drawSample(voc)
+ voc.level.getFloatTimeDomainData(voc.frame)
+ let sum=0,peak=0
+ for(let x of voc.frame){sum+=x*x;peak=Math.max(peak,Math.abs(x))}
+ const db=10*Math.log10(sum/voc.frame.length+1e-10)
+ voc.peak=Math.max(peak,voc.peak*.82)
+ if(db>-51)voc.held=t+240
+ const loud=voc.peak>.95,quiet=voc.held<t
+ if($('voiceSettings').open){
+   const g=$('vSpectrum').getContext('2d')
+   voc.level.getByteFrequencyData(voc.spectrum);g.clearRect(0,0,660,56)
+   for(let i=0;i<66;i++){
+    let j=Math.round(1+Math.pow(i/65,2)*185),h=Math.max(2,(voc.spectrum[j]-60)*.28)
+    g.fillStyle='hsl('+(171+i*1.55)+' 80% 76%)';g.fillRect(10*i,56-h,7,h)
+   }
+ }
+ const feedback=loud?'Lower gain':voc.capture?(quiet?'Sing now':'Recording'):quiet?'Listening':db< -42?'Low signal':'Mic ready'
+ for(let id of ['signal','signalLarge']){
+  const bar=$(id);bar.style.width=(100*clamp((db+66)/64))+'%';bar.style.background=loud?'#ff7d90':quiet?'#9594b2':'#73f8cb'
+ }
+ $('inputStatus').textContent=feedback;$('micValue').textContent=db< -80?'−∞ dB':Math.round(db)+' dB'
+ $('micHint').textContent=quiet?'Sing or check your input':feedback
 }
 function micSetup(){
+ if(voc){finishGrab(voc.capture?.id,true);voc.controls.clear()}
  $('micPanel').hidden=$('returnMic').hidden=$('endInput').hidden=!voc
  $('listen').hidden=!!voc;$('micError').hidden=true
- $('voiceLead').textContent=voc?'Keep headphones on and adjust as you sing. Changes are live.':'Put on headphones and start at low volume. Sing while you raise an open hand, press a key or touch the stage. Release to rest.'
+ $('voiceLead').textContent=suspendedClip?'Your previous loop is paused. Enable the microphone to return to it.':voc?'Set your input level, then close this panel to grab a phrase.':'Use headphones. With the camera on, pinch thumb and index together while you sing. Open your hand to loop it. You can also hold V or the Grab button.'
  if(!$('voiceSettings').open)$('voiceSettings').showModal()
 }
 function failMic(message){$('micError').hidden=false;$('micError').textContent=message}
@@ -1476,12 +1696,21 @@ async function micOn(id){
   if(!navigator.mediaDevices?.getUserMedia)throw Error('Microphone unavailable')
   input=await navigator.mediaDevices.getUserMedia({video:false,audio:{...(id?{deviceId:{exact:id}}:{}),channelCount:{ideal:1},latency:{ideal:.01},autoGainControl:false,noiseSuppression:false,echoCancellation:false}})
   if(token!==pendingMic||!$('voiceSettings').open){input.getTracks().forEach(t=>t.stop());return}
+  const worklet=await armRecorder()
+  if(token!==pendingMic||!$('voiceSettings').open){input.getTracks().forEach(t=>t.stop());return}
   const old=voc
-  voc=makeVoice(input)
+  voc=makeVoice(input,worklet)
+  if(old){voc.clip=old.clip;voc.previous=old.previous;voc.paused=old.paused}
+  if(!old&&suspendedClip){
+   voc.clip=suspendedClip.clip;voc.previous=suspendedClip.previous;voc.paused=true;suspendedClip=null
+  }
   if(old)disposeMic(old)
-  input.getAudioTracks()[0].onended=()=>{if(voc?.stream===input){stopMic();toast('Mic disconnected. Tap Voice to reconnect.')}}
-  if(!old)stopDemo()
-  $('voiceRack').hidden=false;setVoice(voiceStyle);routeButtons();devices();refresh();resize();hint()
+  input.getAudioTracks()[0].onended=()=>{if(voc?.stream===input){stopMic(true);toast('Mic disconnected. Tap Voice to reconnect.')}}
+  stopDemo();silence('hand');silence('ptr');pointers.clear()
+  if(loopState===1)loopToggle()
+  $('synthScene').hidden=true;$('voiceScene').hidden=false
+  $('demo').hidden=true;$('keys').hidden=true;$('tape').hidden=false
+  $('voiceRack').hidden=false;resetSample();routeButtons();devices();resize();hint()
   if(!old)$('voiceSettings').close()
  }catch(e){
   input?.getTracks().forEach(t=>t.stop())
@@ -1491,59 +1720,13 @@ async function micOn(id){
   }
  }finally{if(token===pendingMic){$('listen').disabled=micSelect.disabled=false;$('listen').textContent='Enable microphone'}}
 }
-function voiceTick(t,force=false){
- if(!voc)return
- const controls=[...voices.values()].filter(h=>!h.id.startsWith('demo'))
- const playing=controls.filter(h=>h.mode!=='mute')
- const hand=playing[0]
- if(voc.hold&&hand){
-   voc.memory=[...new Set(playing.flatMap(h=>h.sounds.map(s=>s.note)))].slice(0,5)
- }else if(controls.length||demoStart)voc.memory=null
- const holding=!voices.size&&voc.hold&&voc.memory?.length>0
- if(holding)tuneVoiceBed()
- const map=hand?'Playing':holding?'Holding':controls.length?'Fist · rest':'Play a note'
- const at=ac.currentTime
- if(voc.state!==map||force||voc.bedCount!==voc.bed.length){
-   voc.sustain.gain.setTargetAtTime(holding?.18/Math.sqrt(voc.bed.length):0,at,.012)
-   voc.gate.gain.setTargetAtTime((holding||hand)?1:0,at,.009)
-   voc.state=map;voc.bedCount=voc.bed.length
- }
- if(t-lastMicTick<36&&!force)return
- lastMicTick=t
- const echoMode=voiceStyle==='echo'
- voc.send.gain.setTargetAtTime((echoMode?.41:.095)+Math.abs(hand?.tilt||0)*.26,at,.025)
- voc.natural.frequency.setTargetAtTime(hand?brightness(hand):12000,at,.018)
- const line=hand?playing.flatMap(h=>h.sounds.map(v=>noteName(v.note))).slice(0,4).join(' '):map
- $('lineStatus').textContent=echoMode&&hand?'Filter + echo':line
- voc.level.getFloatTimeDomainData(voc.frame)
- let sum=0,peak=0
- for(let v of voc.frame){sum+=v*v;peak=Math.max(peak,Math.abs(v))}
- const db=10*Math.log10(sum/voc.frame.length+1e-10)
- voc.peak=Math.max(peak,voc.peak*.82)
- if(db>-51)voc.held=t+240
- // Only lift the filtered carrier drive. Never auto-boost direct monitoring.
- const target=$('leveler').checked&&db>-55?clamp(10**((-24-db)/20),1,5):1
- voc.quietGain.gain.setTargetAtTime(target,at,target<voc.quietGain.gain.value?.018:.055)
- const loud=voc.peak>.95,quiet=voc.held<t
- if($('voiceSettings').open){
-   const g=$('vSpectrum').getContext('2d')
-   voc.level.getByteFrequencyData(voc.spectrum);g.clearRect(0,0,660,56)
-   for(let i=0;i<66;i++){
-    let j=Math.round(1+Math.pow(i/65,2)*185),h=Math.max(2,(voc.spectrum[j]-60)*.28)
-    g.fillStyle='hsl('+(171+i*1.55)+' 80% 76%)';g.fillRect(10*i,56-h,7,h)
-   }
- }
- const feedback=loud?'Lower gain':quiet?'Sing or hum':db< -42?'Low signal':!hand&&!holding?'Mic ready':'Voice live'
- for(let id of ['signal','signalLarge']){
-  const bar=$(id);bar.style.width=(100*clamp((db+66)/64))+'%';bar.style.background=loud?'#ff7d90':quiet?'#9594b2':'#73f8cb'
- }
- $('inputStatus').textContent=feedback;$('micValue').textContent=db< -80?'−∞ dB':Math.round(db)+' dB'
- $('micHint').textContent=quiet?'Sing or check your input':feedback
+$('boost').oninput=()=>{
+ const el=$('boost')
+ el.style.setProperty('--val',100*(+el.value-el.min)/(el.max-el.min)+'%')
+ $('boostVal').textContent=el.value+' dB'
+ if(voc)voc.gain.gain.setTargetAtTime(10**(+el.value/20),ac.currentTime,.01)
 }
-for(let el of [$('boost'),$('blend')]){
- el.oninput=()=>{el.style.setProperty('--val',100*(+el.value-el.min)/(el.max-el.min)+'%');$(el.id+'Val').textContent=el.value+(el.id==='boost'?' dB':'%');voiceRouting()};el.oninput()
-}
-document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>setVoice(b.dataset.v))
+$('boost').oninput()
 $('mic').onclick=$('voiceEdit').onclick=$('moreVoice').onclick=micSetup
 $('listen').onclick=()=>micOn()
 $('returnMic').onclick=()=>$('voiceSettings').close()
