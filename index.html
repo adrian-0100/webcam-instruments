@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090910">
+<title>Webcam Instruments • Aether and AirDrum</title>
+<meta name="description" content="Play a gesture synth or a virtual drum kit with your hands, a webcam, or a touchscreen. Preview both instruments and record your performance in the browser.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;background:#08080e;color:#f5f5fa;font:16px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 20%,#18172c66,transparent 72%);padding:0 clamp(20px,6vw,110px)}
+header,main,footer{max-width:1190px;margin:auto}
+header,footer,.id,button,.info,.action,.badge,.intro,dialog div{display:flex;align-items:center}
+header,footer,dialog div,.info,.intro{justify-content:space-between}
+header{height:clamp(78px,11vh,112px);border-bottom:1px solid #ffffff18}
+.id{gap:12px;font-size:19px;font-weight:590;letter-spacing:-.015em}
+svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.id svg{height:37px;width:37px}
+button{cursor:pointer;appearance:none;background:none;color:inherit;font:inherit;font-size:14px;border:none;gap:9px;transition:.2s}
+header button{color:#c6c4d6;padding:10px 0 10px 10px}
+button:hover{color:white}button:focus-visible,a:focus-visible{outline:3px solid #9ae5ff;outline-offset:4px}
+.intro{margin:clamp(39px,7vh,93px) 0 clamp(26px,4.5vh,65px);gap:24px}
+h1{margin:0;font-size:clamp(42px,5vw,74px);font-weight:500;letter-spacing:-.032em;line-height:1.03}
+h1 span{color:#bda8ff}main .intro p{margin:0;font-size:16px;line-height:1.5;color:#bab9cb;max-width:290px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2vw,30px)}
+article{position:relative;background:#101018;border-radius:25px;transition:transform .35s;min-width:0}
+article:hover{transform:translateY(-3px)}
+a{display:block;border-radius:inherit;text-decoration:none;color:inherit;border:1px solid #ffffff21;overflow:hidden;transition:border-color .25s;height:100%}
+a:hover{border-color:#bfa6ff88}
+.art{aspect-ratio:1.62;overflow:hidden;position:relative}
+.art img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;transition:transform .7s}
+article+article img{object-position:50% 65%}
+a:hover img,article.playing img{transform:scale(1.045)}
+.art:after{position:absolute;content:"";inset:0;background:linear-gradient(transparent 78%,#101018)}
+.info{gap:14px;padding:8px clamp(20px,2.25vw,36px) clamp(26px,3vw,40px)}
+h2{margin:0;font-size:clamp(31px,3vw,47px);font-weight:500;letter-spacing:-.025em}
+.info p{margin:7px 0 0;font-size:15px;line-height:1.45;color:#b7b6ca}
+.action{width:52px;height:52px;flex:none;border-radius:50%;background:#c9baff;justify-content:center;color:#090912;transition:.25s}
+article+article .action{background:#88e6ed}
+a:hover .action{transform:rotate(-35deg);background:white}
+.action svg{width:24px;height:24px}.badge{position:absolute;top:20px;left:23px;color:#d2ccec;font-size:11px;letter-spacing:.13em;font-weight:580;gap:9px;height:34px;text-transform:uppercase}
+.badge:before{content:"";width:7px;height:7px;border-radius:50%;background:#bdabff;box-shadow:0 0 9px #c0abff80}
+article+article .badge:before{background:#77f1ff;box-shadow:0 0 9px #77f1ff80}
+.preview{position:absolute;top:20px;right:21px;padding:0 14px;height:35px;border-radius:30px;background:#151520dc;backdrop-filter:blur(14px);border:1px solid #ffffff2e;font-size:13px;gap:7px}
+.preview svg{width:13px;height:13px;fill:currentColor}
+.preview:hover,.playing .preview{background:#ededfb;color:#0b0b16}
+.preview .stop,.playing .play{display:none}.playing .stop{display:block}
+.playing img{animation:pulse 2s ease-in-out infinite alternate}
+@keyframes pulse{100%{filter:saturate(1.28) brightness(1.26)}}
+footer{margin-top:clamp(28px,5vh,68px);border-top:1px solid #ffffff18;font-size:13px;color:#a1a0b5;padding:24px 0 34px;gap:20px}
+footer span{display:flex;align-items:center;gap:9px}footer svg{width:16px}
+dialog{background:#161622;color:#fff;border-radius:24px;border:1px solid #ffffff24;width:min(475px,92vw);padding:30px}
+dialog::backdrop{background:#05050cc9;backdrop-filter:blur(12px)}dialog h2{font-size:30px}
+dialog p{line-height:1.6;color:#c3c1d5;font-size:15px}
+dialog b{color:white}dialog button{padding:9px}
+@media(max-width:950px){.intro{display:block}.intro p{max-width:100%!important;margin-top:15px!important}.action{width:43px;height:43px}.badge{left:17px;top:12px}.preview{right:15px;top:12px}.info p{font-size:14px}.info{padding-top:16px}}
+@media(max-width:740px){.grid{grid-template-columns:1fr}body{padding:0 5%}.intro{margin:32px auto 24px}.intro p{font-size:15px!important}.id{font-size:17px;gap:8px}.id svg{width:30px}header button span,footer span:last-child{display:none}header{height:68px}header button svg{width:23px;height:23px}.art{aspect-ratio:1.7}h1{font-size:clamp(33px,8.5vw,49px)}.info{padding:12px 19px 21px}.info p{margin-top:4px}.badge{font-size:10px}.preview{height:32px;font-size:12px}footer{margin-top:24px;line-height:1.6}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;transform:none!important}}
+</style></head>
+<body>
+<header><div class="id"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="g"><stop stop-color="#72eeff"/><stop offset=".5" stop-color="#aa9dff"/><stop offset="1" stop-color="#f993e0"/></linearGradient></defs><path d="M4 17v7 M12 9v21 M20 4v32 M28 13v14 M36 16v7" stroke="url(#g)" stroke-width="5"/></svg>Webcam Instruments</div>
+<button aria-label="How it works" onclick="document.querySelector('dialog').showModal()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 5 2l-2 1.8V14M12 17h.01"/></svg><span>How it works</span></button></header>
+<main>
+<div class="intro"><h1>Play with your hands<span>.</span></h1><p>Choose an instrument and turn on your webcam, or play with a mouse or touch.</p></div>
+<div class="grid">
+<article>
+<a href="./aether/" aria-label="Play Aether gesture synth"><div class="art"><img src="./aether.png" alt=""><span class="badge">Gesture synth</span></div>
+<div class="info"><div><h2>Aether</h2><p>Shape melodies, chords and your voice.</p></div><span class="action"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></div></a>
+<button class="preview" data-file="aurora" aria-label="Preview Aether" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="play" d="M5 3l15 9-15 9Z"/><path class="stop" d="M5 5h14v14H5z"/></svg><span>Preview</span></button>
+</article>
+<article>
+<a href="./airdrum/" aria-label="Play AirDrum virtual drums"><div class="art"><img src="./airdrum.png" alt=""><span class="badge">Virtual drums</span></div>
+<div class="info"><div><h2>AirDrum</h2><p>Play seven pads across four drum kits.</p></div><span class="action"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></div></a>
+<button class="preview" data-file="beat" aria-label="Preview AirDrum" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="play" d="M5 3l15 9-15 9Z"/><path class="stop" d="M5 5h14v14H5z"/></svg><span>Preview</span></button>
+</article>
+</div></main>
+<footer><span><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>Camera and microphone inputs stay on your device.</span><span>Headphones recommended</span></footer>
+<dialog><div><h2>How it works</h2><button aria-label="Close" onclick="this.closest('dialog').close()"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+<p>Open an instrument, start the camera and allow access. Face a light and keep both hands in view. The first start downloads the hand tracker.</p>
+<p><b>Aether</b> follows your palm. Move sideways to choose notes, pinch for chords and make a fist to rest. Wear headphones before enabling the optional vocoder.</p>
+<p><b>AirDrum</b> detects quick downward strokes. Lift your hands between hits. You can also tap the pads or use the keys printed on them.</p>
+<p>Tap the instrument name or logo to come back here. Save any recordings first.</p></dialog>
+<script>
+const player=new Audio()
+let active=null
+function stop(){player.pause();if(active){active.parentElement.classList.remove('playing');active.setAttribute('aria-pressed','false');active.querySelector('span').textContent='Preview';active=null}}
+document.querySelectorAll('.preview').forEach(b=>b.onclick=async()=>{
+ const was=active===b;stop();if(was)return
+ active=b;b.parentElement.classList.add('playing');b.setAttribute('aria-pressed','true');b.querySelector('span').textContent='Stop'
+ player.src='./'+b.dataset.file+'.mp3'
+ try{await player.play()}catch(e){if(active===b&&e.name!=='AbortError'){stop();b.querySelector('span').textContent='Retry'}}
+})
+player.onended=stop;window.addEventListener('pagehide',stop)
+</script></body></html>
